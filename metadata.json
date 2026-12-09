@@ -1,0 +1,8 @@
+{
+  "name": "VÉLOR — Premium Vodka Concept",
+  "description": "Editorial brand website for VÉLOR, a fictional non-commercial premium vodka student branding and visual identity concept.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
