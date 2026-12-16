@@ -12,7 +12,9 @@ import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
 import { BlogIndexPage } from './components/BlogIndexPage';
 import { BlogArticlePage } from './components/BlogArticlePage';
+import { ErrorStatusPage } from './components/ErrorStatusPage';
 import { getArticleBySlug } from './data/blogArticles';
+import { resolveRoutePolicy } from './data/routes.ts';
 
 const SECTION_IDS = [
   'home',
@@ -23,15 +25,6 @@ const SECTION_IDS = [
   'blog',
   'contact',
 ];
-
-const LEGACY_REDIRECTS: Record<string, string> = {
-  '/about': '/about-us',
-  '/blog/what-is-vodka-ingredients-and-production-process':
-    '/blog/what-is-vodka',
-  '/blog/vodka-vs-gin-key-differences': '/blog/vodka-vs-gin',
-  '/blog/world-of-vodka-cocktails-classic-drinks-responsible-serving':
-    '/blog/vodka-cocktails',
-};
 
 const PAGE_SEO = {
   home: {
@@ -64,12 +57,30 @@ const PAGE_SEO = {
     description:
       'Browse the VÉLOR premium vodka blog for guides on what vodka is made from, vodka vs gin differences, popular vodka cocktails, and vodka culture in India.',
   },
+  notFound: {
+    title: '404 Page Not Found | VÉLOR',
+    description:
+      'The requested page could not be found on VÉLOR. Explore our active brand showcase, product packaging study, and educational spirits guides.',
+  },
+  gone: {
+    title: '410 Content Permanently Removed | VÉLOR',
+    description:
+      'This URL has been permanently removed. VÉLOR is a non-commercial vodka brand concept showcase with no online store or retail checkout.',
+  },
 } as const;
 
-function normalizePathname(rawPath: string): string {
-  const clean = rawPath.replace(/\/+$/, '');
-  const normalized = clean === '' ? '/' : clean.toLowerCase();
-  return LEGACY_REDIRECTS[normalized] ?? normalized;
+function resolveInitialPathname(): string {
+  const raw = window.location.pathname || '/';
+  const policy = resolveRoutePolicy(raw);
+  if (policy.kind === 'redirect') {
+    window.history.replaceState(
+      {},
+      '',
+      `${policy.target}${window.location.hash || ''}`,
+    );
+    return policy.target;
+  }
+  return policy.path;
 }
 
 function setMetaContent(selector: string, content: string) {
@@ -79,9 +90,18 @@ function setMetaContent(selector: string, content: string) {
   }
 }
 
-function setCanonicalUrl(pathname: string) {
+function setCanonicalUrl(pathname: string | null) {
+  const existing = document.querySelector('link[rel="canonical"]');
+  if (!pathname) {
+    if (existing) {
+      existing.remove();
+    }
+    setMetaContent('meta[property="og:url"]', window.location.href);
+    return;
+  }
+
   const canonicalHref = `${window.location.origin}${pathname === '/' ? '/' : pathname}`;
-  let canonical = document.querySelector('link[rel="canonical"]');
+  let canonical = existing;
   if (!canonical) {
     canonical = document.createElement('link');
     canonical.setAttribute('rel', 'canonical');
@@ -91,19 +111,23 @@ function setCanonicalUrl(pathname: string) {
   setMetaContent('meta[property="og:url"]', canonicalHref);
 }
 
-export default function App() {
-  const [pathname, setPathname] = useState<string>(() => {
-    const raw = window.location.pathname;
-    const resolved = normalizePathname(raw);
-    if (resolved !== raw && (raw === '' ? '/' : raw) !== resolved) {
-      window.history.replaceState(
-        {},
-        '',
-        `${resolved}${window.location.hash || ''}`,
-      );
+function setRobotsMeta(isErrorPage: boolean) {
+  const existing = document.querySelector('meta[name="robots"]');
+  if (isErrorPage) {
+    let robots = existing;
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.setAttribute('name', 'robots');
+      document.head.appendChild(robots);
     }
-    return resolved;
-  });
+    robots.setAttribute('content', 'noindex, nofollow');
+  } else if (existing) {
+    existing.remove();
+  }
+}
+
+export default function App() {
+  const [pathname, setPathname] = useState<string>(resolveInitialPathname);
   const [pendingHash, setPendingHash] = useState<string | null>(() =>
     window.location.hash ? window.location.hash.slice(1) : null,
   );
@@ -112,6 +136,9 @@ export default function App() {
     'privacy' | 'terms' | 'legal' | null
   >(null);
 
+  const routePolicy = resolveRoutePolicy(pathname);
+
+  const isHomeRoute = pathname === '/';
   const isAboutPage = pathname === '/about-us';
   const isBrandStoryPage = pathname === '/brand-story';
   const isProductsPage = pathname === '/products';
@@ -120,25 +147,26 @@ export default function App() {
   const articleMatch = pathname.startsWith('/blog/')
     ? getArticleBySlug(pathname.replace('/blog/', ''))
     : undefined;
-  const isBlogRoute = isBlogIndex || pathname.startsWith('/blog/');
-  const isHomeRoute =
-    !isAboutPage &&
-    !isBrandStoryPage &&
-    !isProductsPage &&
-    !isContactPage &&
-    !isBlogRoute;
+  const isGonePage = routePolicy.kind === 'gone';
+  const isNotFoundPage =
+    routePolicy.kind === 'not_found' ||
+    (pathname.startsWith('/blog/') && !articleMatch && !isGonePage);
+  const isErrorPage = isGonePage || isNotFoundPage;
 
   useEffect(() => {
     const handlePopState = () => {
-      const resolved = normalizePathname(window.location.pathname);
-      if (resolved !== window.location.pathname) {
+      const raw = window.location.pathname || '/';
+      const policy = resolveRoutePolicy(raw);
+      if (policy.kind === 'redirect') {
         window.history.replaceState(
           {},
           '',
-          `${resolved}${window.location.hash || ''}`,
+          `${policy.target}${window.location.hash || ''}`,
         );
+        setPathname(policy.target);
+      } else {
+        setPathname(policy.path);
       }
-      setPathname(resolved);
       setPendingHash(
         window.location.hash ? window.location.hash.slice(1) : null,
       );
@@ -148,18 +176,24 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Update SEO metadata and canonical URL per active page route
+  // Update SEO metadata, robots directive, and canonical URL per active route
   useEffect(() => {
     let meta: { title: string; description: string } = PAGE_SEO.home;
-    let canonicalPath = '/';
+    let canonicalPath: string | null = '/';
 
-    if (articleMatch) {
+    if (isGonePage) {
+      meta = PAGE_SEO.gone;
+      canonicalPath = null;
+    } else if (isNotFoundPage) {
+      meta = PAGE_SEO.notFound;
+      canonicalPath = null;
+    } else if (articleMatch) {
       meta = {
         title: articleMatch.seoTitle,
         description: articleMatch.metaDescription,
       };
       canonicalPath = articleMatch.urlPath;
-    } else if (isBlogRoute) {
+    } else if (isBlogIndex) {
       meta = PAGE_SEO.blogIndex;
       canonicalPath = '/blog';
     } else if (isAboutPage) {
@@ -182,14 +216,18 @@ export default function App() {
     setMetaContent('meta[property="og:description"]', meta.description);
     setMetaContent('meta[name="twitter:title"]', meta.title);
     setMetaContent('meta[name="twitter:description"]', meta.description);
+    setRobotsMeta(isErrorPage);
     setCanonicalUrl(canonicalPath);
   }, [
     articleMatch,
-    isBlogRoute,
+    isBlogIndex,
     isAboutPage,
     isBrandStoryPage,
     isProductsPage,
     isContactPage,
+    isGonePage,
+    isNotFoundPage,
+    isErrorPage,
   ]);
 
   // Scroll to target section on homepage or top on route change
@@ -246,7 +284,9 @@ export default function App() {
   const handleNavigateRoute = useCallback(
     (target: string) => {
       const [rawPath, hashPart] = target.split('#');
-      const nextPath = normalizePathname(rawPath || '/');
+      const policy = resolveRoutePolicy(rawPath || '/');
+      const nextPath =
+        policy.kind === 'redirect' ? policy.target : policy.path;
 
       if (nextPath !== pathname) {
         const nextUrl = hashPart ? `${nextPath}#${hashPart}` : nextPath;
@@ -274,15 +314,17 @@ export default function App() {
     [pathname],
   );
 
-  const activeNavId = isBlogRoute
-    ? 'blog'
-    : isAboutPage || isBrandStoryPage
-      ? 'our-story'
-      : isProductsPage
-        ? 'our-vodka'
-        : isContactPage
-          ? 'contact'
-          : activeSection;
+  const activeNavId = isErrorPage
+    ? ''
+    : isBlogIndex || articleMatch
+      ? 'blog'
+      : isAboutPage || isBrandStoryPage
+        ? 'our-story'
+        : isProductsPage
+          ? 'our-vodka'
+          : isContactPage
+            ? 'contact'
+            : activeSection;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -300,12 +342,24 @@ export default function App() {
         />
 
         <main id="main-content">
-          {articleMatch ? (
+          {isGonePage ? (
+            <ErrorStatusPage
+              statusCode={410}
+              requestedPath={pathname}
+              onNavigateRoute={handleNavigateRoute}
+            />
+          ) : isNotFoundPage ? (
+            <ErrorStatusPage
+              statusCode={404}
+              requestedPath={pathname}
+              onNavigateRoute={handleNavigateRoute}
+            />
+          ) : articleMatch ? (
             <BlogArticlePage
               article={articleMatch}
               onNavigateRoute={handleNavigateRoute}
             />
-          ) : isBlogRoute ? (
+          ) : isBlogIndex ? (
             <BlogIndexPage onNavigateRoute={handleNavigateRoute} />
           ) : isAboutPage ? (
             <PhilosophySection

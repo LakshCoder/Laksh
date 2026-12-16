@@ -3,31 +3,100 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/about",
       "destination": "/about-us",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/story",
+      "destination": "/brand-story",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-story",
+      "destination": "/brand-story",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-vodka",
+      "destination": "/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/product",
+      "destination": "/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/journal",
+      "destination": "/blog",
+      "statusCode": 301
     },
     {
       "source": "/blog/what-is-vodka-ingredients-and-production-process",
       "destination": "/blog/what-is-vodka",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/vodka-vs-gin-key-differences",
       "destination": "/blog/vodka-vs-gin",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/blog/world-of-vodka-cocktails-classic-drinks-responsible-serving",
       "destination": "/blog/vodka-cocktails",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/latest-article",
+      "destination": "/blog/vodka-cocktails",
+      "statusCode": 302
+    },
+    {
+      "source": "/featured-guide",
+      "destination": "/blog/what-is-vodka",
+      "statusCode": 302
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|src/).*)",
+      "source": "/about-us",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brand-story",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/products",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/what-is-vodka",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/vodka-vs-gin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/vodka-cocktails",
       "destination": "/index.html"
     }
   ]
