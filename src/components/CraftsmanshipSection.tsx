@@ -63,7 +63,7 @@ export const CraftsmanshipSection: React.FC = () => {
             <div className="relative h-full min-h-[340px] overflow-hidden border border-[#383838] bg-[#121212]">
               <ResilientImage
                 src={BRAND_IMAGES.craftsmanship}
-                alt="Macro study of sculpted faceted crystal vodka bottle shoulders, smooth brushed champagne-gold spirits cap, and matte-black neck collar with fine gold trim on wet dark slate beside clear ice cubes"
+                alt="Macro study of sculpted faceted crystal vodka bottle shoulders visibly filled with crystal-clear vodka and a crisp liquid meniscus below the neck, smooth brushed champagne-gold spirits cap, and matte-black neck collar with fine gold trim on wet dark slate beside clear ice cubes"
                 loading="lazy"
                 fallbackTitle="Packaging Craftsmanship Study"
                 className="h-full w-full object-cover object-center"

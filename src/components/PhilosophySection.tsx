@@ -95,7 +95,7 @@ export const PhilosophySection: React.FC<PhilosophySectionProps> = ({
             <div className="relative h-full min-h-[300px] overflow-hidden border border-[#383838] bg-[#121212]">
               <ResilientImage
                 src={BRAND_IMAGES.lounge}
-                alt="Tall faceted clear crystal-glass VÉLOR vodka bottle with gold cap and matte-black label centred on a dark stone lounge counter in front of backlit bar shelving and crystal cocktail glasses"
+                alt="Tall faceted clear crystal-glass VÉLOR vodka bottle filled with transparent crystal-clear vodka to the upper shoulder, with gold cap and matte-black label centred on a dark stone lounge counter in front of backlit bar shelving and crystal cocktail glasses"
                 loading="lazy"
                 fallbackTitle="VÉLOR Back-Bar Context"
                 className="h-full w-full object-cover object-center"

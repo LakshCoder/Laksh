@@ -44,10 +44,10 @@ export interface LegalDocument {
 }
 
 export const BRAND_IMAGES = {
-  hero: '/src/assets/images/hero_velor_bottle_1795583523352.jpg',
-  collection: '/src/assets/images/velor_collection_box_1795583543403.jpg',
-  craftsmanship: '/src/assets/images/velor_craftsmanship_macro_1795583543390.jpg',
-  lounge: '/src/assets/images/velor_lounge_bar_1795583544140.jpg',
+  hero: '/src/assets/images/hero_velor_bottle_filled_1797390819348.jpg',
+  collection: '/src/assets/images/velor_collection_box_filled_1797390821178.jpg',
+  craftsmanship: '/src/assets/images/velor_craftsmanship_filled_1797390822702.jpg',
+  lounge: '/src/assets/images/velor_lounge_bar_filled_1797390822180.jpg',
 } as const;
 
 export const NAV_LINKS: NavItem[] = [

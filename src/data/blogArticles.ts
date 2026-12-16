@@ -135,7 +135,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
         inlineImage: {
           src: BRAND_IMAGES.craftsmanship,
-          alt: 'Close-up architectural study of faceted crystal-glass vodka bottle shoulders, champagne-gold bar-top cap, and matte-black neck collar on dark wet slate',
+          alt: 'Close-up architectural study of faceted crystal-glass vodka bottle shoulders visibly filled with crystal-clear vodka to the neck base, champagne-gold bar-top cap, and matte-black neck collar on dark wet slate',
           caption:
             'In luxury spirits presentation, bottle architecture and closure hardware communicate the same quiet precision sought inside the distillation room.',
         },
@@ -286,7 +286,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
         inlineImage: {
           src: BRAND_IMAGES.lounge,
-          alt: 'Tall faceted clear crystal-glass VÉLOR vodka bottle with gold cap standing on a dark stone bar counter in front of backlit hospitality glassware',
+          alt: 'Tall faceted clear crystal-glass VÉLOR vodka bottle visibly filled with clear vodka and topped with a gold cap, standing on a dark stone bar counter in front of backlit hospitality glassware',
           caption:
             'In contemporary lounge service, clean-lined crystal bottle silhouettes anchor back-bar architecture alongside stemmed cocktail glassware.',
         },
@@ -436,7 +436,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
         inlineImage: {
           src: BRAND_IMAGES.collection,
-          alt: 'Tall faceted clear crystal-glass VÉLOR vodka bottle with gold cap beside its matte-black rigid presentation box and an empty crystal rocks glass holding a clear ice sphere',
+          alt: 'Tall faceted clear crystal-glass VÉLOR vodka bottle visibly filled with crystal-clear vodka to the upper shoulder and sealed with a gold cap beside its matte-black rigid presentation box and an empty crystal rocks glass holding a clear ice sphere',
           caption:
             'Single-sphere crystal ice and heavy glassware slow dilution during neat pours or stirred serves, preserving temperature and poise.',
         },

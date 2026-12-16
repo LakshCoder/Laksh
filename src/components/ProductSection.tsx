@@ -80,7 +80,7 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
             <div className="relative h-full min-h-[340px] overflow-hidden border border-[#383838] bg-[#121212]">
               <ResilientImage
                 src={BRAND_IMAGES.collection}
-                alt="VÉLOR Signature Collection premium vodka bottle in faceted clear crystal glass with brushed champagne-gold spirits cap and black-and-gold V monogram label beside an open matte-black presentation box and a crystal rocks glass holding an ice sphere"
+                alt="VÉLOR Signature Collection premium vodka bottle in faceted clear crystal glass visibly filled with crystal-clear vodka below the neck, finished with brushed champagne-gold spirits cap and black-and-gold V monogram label beside an open matte-black presentation box and a crystal rocks glass holding an ice sphere"
                 loading="lazy"
                 fallbackTitle="The Signature Collection"
                 className="h-full w-full object-cover object-center"
