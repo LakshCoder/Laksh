@@ -1,8 +1,8 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { motion } from 'motion/react';
 import { BRAND_IMAGES, PHILOSOPHY_PILLARS } from '../data/brandContent';
 import { ResilientImage } from './ResilientImage';
+import { Reveal } from './Reveal';
 
 interface PhilosophySectionProps {
   standaloneMode?: 'about' | 'brand-story';
@@ -85,18 +85,13 @@ export const PhilosophySection: React.FC<PhilosophySectionProps> = ({
 
         {/* Asymmetric Editorial Grid */}
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7"
-          >
+          <Reveal className="lg:col-span-7">
             <div className="relative h-full min-h-[300px] overflow-hidden border border-[#383838] bg-[#121212]">
               <ResilientImage
                 src={BRAND_IMAGES.lounge}
                 alt="Tall faceted clear crystal-glass VÉLOR vodka bottle filled with transparent crystal-clear vodka to the upper shoulder, with gold cap and matte-black label centred on a dark stone lounge counter in front of backlit bar shelving and crystal cocktail glasses"
                 loading="lazy"
+                sizes="(max-width: 1023px) calc(100vw - 48px), 700px"
                 fallbackTitle="VÉLOR Back-Bar Context"
                 className="h-full w-full object-cover object-center"
               />
@@ -109,7 +104,7 @@ export const PhilosophySection: React.FC<PhilosophySectionProps> = ({
                 audiences in India (25–40) · No historical origin fabricated.
               </p>
             </div>
-          </motion.div>
+          </Reveal>
 
           <div className="flex flex-col justify-between divide-y divide-[#383838]/60 border-y border-[#383838]/60 lg:col-span-5">
             {PHILOSOPHY_PILLARS.map((pillar) => (

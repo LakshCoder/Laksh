@@ -1,20 +1,24 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
-import { BLOG_ARTICLES, BlogArticle } from '../data/blogArticles';
+import { getArticleBySlug } from '../data/blogArticles';
+import { BLOG_SUMMARIES } from '../data/blogSummaries';
 import { normalizeCanonicalOrigin } from '../data/routes.ts';
 import { BlogCard } from './BlogCard';
 import { ResilientImage } from './ResilientImage';
 
 interface BlogArticlePageProps {
-  article: BlogArticle;
+  slug: string;
   onNavigateRoute: (path: string) => void;
 }
 
 export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
-  article,
+  slug,
   onNavigateRoute,
 }) => {
-  const relatedArticles = BLOG_ARTICLES.filter(
+  const article = getArticleBySlug(slug);
+  if (!article) return null;
+
+  const relatedArticles = BLOG_SUMMARIES.filter(
     (item) => item.slug !== article.slug,
   );
 
@@ -131,6 +135,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
                 src={article.heroImage.src}
                 alt={article.heroImage.alt}
                 loading="eager"
+                sizes="(max-width: 1023px) calc(100vw - 48px), 960px"
                 fallbackTitle={article.title}
                 className="h-full w-full object-cover object-center"
               />
@@ -201,6 +206,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
                         src={section.inlineImage.src}
                         alt={section.inlineImage.alt}
                         loading="lazy"
+                        sizes="(max-width: 767px) calc(100vw - 48px), 700px"
                         fallbackTitle="VÉLOR Visual Study"
                         className="h-full w-full object-cover object-center"
                       />

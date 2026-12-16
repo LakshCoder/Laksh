@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { BLOG_ARTICLES } from '../data/blogArticles';
+import { BLOG_SUMMARIES } from '../data/blogSummaries';
 import { BlogCard } from './BlogCard';
 
 interface BlogIndexPageProps {
@@ -21,8 +21,8 @@ export const BlogIndexPage: React.FC<BlogIndexPageProps> = ({
 
   const filteredArticles =
     selectedCategory === 'All'
-      ? BLOG_ARTICLES
-      : BLOG_ARTICLES.filter(
+      ? BLOG_SUMMARIES
+      : BLOG_SUMMARIES.filter(
           (article) => article.category === selectedCategory,
         );
 

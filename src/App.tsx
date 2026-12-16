@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { PhilosophySection } from './components/PhilosophySection';
@@ -9,11 +8,7 @@ import { IdentitySection } from './components/IdentitySection';
 import { BlogSection } from './components/BlogSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { LegalModal } from './components/LegalModal';
-import { BlogIndexPage } from './components/BlogIndexPage';
-import { BlogArticlePage } from './components/BlogArticlePage';
-import { ErrorStatusPage } from './components/ErrorStatusPage';
-import { getArticleBySlug } from './data/blogArticles';
+import { BLOG_SUMMARIES } from './data/blogSummaries';
 import {
   ERROR_SEO,
   ROUTE_SEO,
@@ -21,6 +16,25 @@ import {
   normalizeCanonicalOrigin,
   resolveRoutePolicy,
 } from './data/routes.ts';
+
+const LegalModal = lazy(() =>
+  import('./components/LegalModal').then((m) => ({ default: m.LegalModal })),
+);
+const BlogIndexPage = lazy(() =>
+  import('./components/BlogIndexPage').then((m) => ({
+    default: m.BlogIndexPage,
+  })),
+);
+const BlogArticlePage = lazy(() =>
+  import('./components/BlogArticlePage').then((m) => ({
+    default: m.BlogArticlePage,
+  })),
+);
+const ErrorStatusPage = lazy(() =>
+  import('./components/ErrorStatusPage').then((m) => ({
+    default: m.ErrorStatusPage,
+  })),
+);
 
 const SECTION_IDS = [
   'home',
@@ -58,7 +72,6 @@ function setCanonicalUrl(pathname: string | null) {
     document.querySelectorAll('link[rel="canonical"]'),
   );
 
-  // Deduplicate if more than one canonical tag ever exists
   existingTags.slice(1).forEach((el) => el.remove());
   const existing = existingTags[0] ?? null;
 
@@ -126,13 +139,13 @@ export default function App() {
   const isProductsPage = pathname === '/products';
   const isContactPage = pathname === '/contact';
   const isBlogIndex = pathname === '/blog';
-  const articleMatch = pathname.startsWith('/blog/')
-    ? getArticleBySlug(pathname.replace('/blog/', ''))
+  const articleSummaryMatch = pathname.startsWith('/blog/')
+    ? BLOG_SUMMARIES.find((a) => a.slug === pathname.replace('/blog/', ''))
     : undefined;
   const isGonePage = routePolicy.kind === 'gone';
   const isNotFoundPage =
     routePolicy.kind === 'not_found' ||
-    (pathname.startsWith('/blog/') && !articleMatch && !isGonePage);
+    (pathname.startsWith('/blog/') && !articleSummaryMatch && !isGonePage);
   const isErrorPage = isGonePage || isNotFoundPage;
 
   useEffect(() => {
@@ -169,12 +182,12 @@ export default function App() {
     } else if (isNotFoundPage) {
       meta = ERROR_SEO.notFound;
       canonicalPath = null;
-    } else if (articleMatch) {
+    } else if (articleSummaryMatch) {
       meta = {
-        title: articleMatch.seoTitle,
-        description: articleMatch.metaDescription,
+        title: articleSummaryMatch.seoTitle,
+        description: articleSummaryMatch.metaDescription,
       };
-      canonicalPath = articleMatch.urlPath;
+      canonicalPath = articleSummaryMatch.urlPath;
     } else if (ROUTE_SEO[pathname]) {
       meta = ROUTE_SEO[pathname];
       canonicalPath = pathname;
@@ -190,7 +203,7 @@ export default function App() {
     setCanonicalUrl(canonicalPath);
   }, [
     pathname,
-    articleMatch,
+    articleSummaryMatch,
     isGonePage,
     isNotFoundPage,
     isErrorPage,
@@ -282,7 +295,7 @@ export default function App() {
 
   const activeNavId = isErrorPage
     ? ''
-    : isBlogIndex || articleMatch
+    : isBlogIndex || articleSummaryMatch
       ? 'blog'
       : isAboutPage || isBrandStoryPage
         ? 'our-story'
@@ -293,82 +306,95 @@ export default function App() {
             : activeSection;
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#090909] text-[#E8E4DC]">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-[#C5A46D] focus:bg-[#090909] focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest focus:text-[#C5A46D]"
-        >
-          Skip to main content
-        </a>
+    <div className="min-h-screen bg-[#090909] text-[#E8E4DC]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-[#C5A46D] focus:bg-[#090909] focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest focus:text-[#C5A46D]"
+      >
+        Skip to main content
+      </a>
 
-        <Navbar
-          activeNavId={activeNavId}
-          onNavigateRoute={handleNavigateRoute}
-        />
+      <Navbar
+        activeNavId={activeNavId}
+        onNavigateRoute={handleNavigateRoute}
+      />
 
-        <main id="main-content">
-          {isGonePage ? (
+      <main id="main-content">
+        {isGonePage ? (
+          <Suspense fallback={<div className="min-h-[60vh] bg-[#090909]" />}>
             <ErrorStatusPage
               statusCode={410}
               requestedPath={pathname}
               onNavigateRoute={handleNavigateRoute}
             />
-          ) : isNotFoundPage ? (
+          </Suspense>
+        ) : isNotFoundPage ? (
+          <Suspense fallback={<div className="min-h-[60vh] bg-[#090909]" />}>
             <ErrorStatusPage
               statusCode={404}
               requestedPath={pathname}
               onNavigateRoute={handleNavigateRoute}
             />
-          ) : articleMatch ? (
+          </Suspense>
+        ) : articleSummaryMatch ? (
+          <Suspense fallback={<div className="min-h-[70vh] bg-[#090909]" />}>
             <BlogArticlePage
-              article={articleMatch}
+              slug={articleSummaryMatch.slug}
               onNavigateRoute={handleNavigateRoute}
             />
-          ) : isBlogIndex ? (
+          </Suspense>
+        ) : isBlogIndex ? (
+          <Suspense fallback={<div className="min-h-[70vh] bg-[#090909]" />}>
             <BlogIndexPage onNavigateRoute={handleNavigateRoute} />
-          ) : isAboutPage ? (
-            <PhilosophySection
-              standaloneMode="about"
-              onNavigateRoute={handleNavigateRoute}
+          </Suspense>
+        ) : isAboutPage ? (
+          <PhilosophySection
+            standaloneMode="about"
+            onNavigateRoute={handleNavigateRoute}
+          />
+        ) : isBrandStoryPage ? (
+          <PhilosophySection
+            standaloneMode="brand-story"
+            onNavigateRoute={handleNavigateRoute}
+          />
+        ) : isProductsPage ? (
+          <ProductSection
+            standalonePage
+            onNavigateRoute={handleNavigateRoute}
+          />
+        ) : isContactPage ? (
+          <ContactSection
+            standalonePage
+            onNavigateRoute={handleNavigateRoute}
+          />
+        ) : (
+          <>
+            <HeroSection
+              onExplore={() => handleNavigateRoute('/#our-story')}
             />
-          ) : isBrandStoryPage ? (
-            <PhilosophySection
-              standaloneMode="brand-story"
-              onNavigateRoute={handleNavigateRoute}
-            />
-          ) : isProductsPage ? (
-            <ProductSection
-              standalonePage
-              onNavigateRoute={handleNavigateRoute}
-            />
-          ) : isContactPage ? (
-            <ContactSection
-              standalonePage
-              onNavigateRoute={handleNavigateRoute}
-            />
-          ) : (
-            <>
-              <HeroSection
-                onExplore={() => handleNavigateRoute('/#our-story')}
-              />
-              <PhilosophySection />
-              <ProductSection />
-              <CraftsmanshipSection />
-              <IdentitySection />
-              <BlogSection onNavigateRoute={handleNavigateRoute} />
-              <ContactSection />
-            </>
-          )}
-        </main>
+            <PhilosophySection />
+            <ProductSection />
+            <CraftsmanshipSection />
+            <IdentitySection />
+            <BlogSection onNavigateRoute={handleNavigateRoute} />
+            <ContactSection />
+          </>
+        )}
+      </main>
 
-        <Footer
-          onNavigateRoute={handleNavigateRoute}
-          onOpenLegal={setLegalDoc}
-        />
+      <Footer
+        onNavigateRoute={handleNavigateRoute}
+        onOpenLegal={setLegalDoc}
+      />
 
-        <LegalModal documentId={legalDoc} onClose={() => setLegalDoc(null)} />
-      </div>
-    </MotionConfig>
+      {legalDoc && (
+        <Suspense fallback={null}>
+          <LegalModal
+            documentId={legalDoc}
+            onClose={() => setLegalDoc(null)}
+          />
+        </Suspense>
+      )}
+    </div>
   );
 }

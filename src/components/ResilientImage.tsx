@@ -7,7 +7,21 @@ interface ResilientImageProps {
   className?: string;
   fallbackTitle?: string;
   loading?: 'eager' | 'lazy';
+  sizes?: string;
+  width?: number;
+  height?: number;
 }
+
+const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/src/assets/images/velor_collection_box_filled_1797390821178.jpg': {
+    width: 1200,
+    height: 896,
+  },
+  '/src/assets/images/velor_craftsmanship_filled_1797390822702.jpg': {
+    width: 1200,
+    height: 896,
+  },
+};
 
 export const ResilientImage: React.FC<ResilientImageProps> = ({
   src,
@@ -15,6 +29,9 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   className = 'w-full h-full object-cover',
   fallbackTitle = 'VÉLOR Concept Visual',
   loading = 'lazy',
+  sizes = '(max-width: 768px) 100vw, 55vw',
+  width,
+  height,
 }) => {
   const [hasError, setHasError] = useState(false);
 
@@ -36,13 +53,51 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
     );
   }
 
+  const dims = IMAGE_DIMENSIONS[src] ?? { width: 1376, height: 768 };
+  const resolvedWidth = width ?? dims.width;
+  const resolvedHeight = height ?? dims.height;
+  const isLocalAssetJpg =
+    src.startsWith('/src/assets/images/') && src.endsWith('.jpg');
+  const basePath = isLocalAssetJpg ? src.slice(0, -4) : null;
+
+  if (basePath) {
+    return (
+      <picture className="block h-full w-full">
+        <source
+          type="image/avif"
+          srcSet={`${basePath}-800.avif 800w, ${basePath}.avif ${resolvedWidth}w`}
+          sizes={sizes}
+        />
+        <source
+          type="image/webp"
+          srcSet={`${basePath}-800.webp 800w, ${basePath}.webp ${resolvedWidth}w`}
+          sizes={sizes}
+        />
+        <img
+          src={src}
+          alt={alt}
+          width={resolvedWidth}
+          height={resolvedHeight}
+          loading={loading}
+          decoding={loading === 'eager' ? 'sync' : 'async'}
+          fetchPriority={loading === 'eager' ? 'high' : 'low'}
+          referrerPolicy="no-referrer"
+          onError={() => setHasError(true)}
+          className={className}
+        />
+      </picture>
+    );
+  }
+
   return (
     <img
       src={src}
       alt={alt}
+      width={resolvedWidth}
+      height={resolvedHeight}
       loading={loading}
       decoding={loading === 'eager' ? 'sync' : 'async'}
-      fetchPriority={loading === 'eager' ? 'high' : 'auto'}
+      fetchPriority={loading === 'eager' ? 'high' : 'low'}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { BLOG_ARTICLES } from '../data/blogArticles';
+import { BLOG_SUMMARIES } from '../data/blogSummaries';
 import { BlogCard } from './BlogCard';
 
 interface BlogSectionProps {
@@ -56,7 +56,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
 
         {/* Clickable Blog Cards Grid */}
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {BLOG_ARTICLES.map((article) => (
+          {BLOG_SUMMARIES.map((article) => (
             <BlogCard
               key={article.slug}
               article={article}

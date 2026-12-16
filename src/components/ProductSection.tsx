@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { motion } from 'motion/react';
 import { BRAND_IMAGES, PRODUCT_ELEMENTS } from '../data/brandContent';
 import { ResilientImage } from './ResilientImage';
+import { Reveal } from './Reveal';
 
 interface ProductSectionProps {
   standalonePage?: boolean;
@@ -70,18 +70,13 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
 
         <div className="mt-12 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Studio Product Visual */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7"
-          >
+          <Reveal className="lg:col-span-7">
             <div className="relative h-full min-h-[340px] overflow-hidden border border-[#383838] bg-[#121212]">
               <ResilientImage
                 src={BRAND_IMAGES.collection}
                 alt="VÉLOR Signature Collection premium vodka bottle in faceted clear crystal glass visibly filled with crystal-clear vodka below the neck, finished with brushed champagne-gold spirits cap and black-and-gold V monogram label beside an open matte-black presentation box and a crystal rocks glass holding an ice sphere"
                 loading="lazy"
+                sizes="(max-width: 1023px) calc(100vw - 48px), 700px"
                 fallbackTitle="The Signature Collection"
                 className="h-full w-full object-cover object-center"
               />
@@ -98,7 +93,7 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
                 </span>
               </div>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Interactive Packaging Anatomy */}
           <div className="flex flex-col justify-between border border-[#383838] bg-[#121212] p-6 sm:p-8 lg:col-span-5">

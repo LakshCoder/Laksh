@@ -1,10 +1,10 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { BlogArticle } from '../data/blogArticles';
+import { BlogArticleSummary } from '../data/blogSummaries';
 import { ResilientImage } from './ResilientImage';
 
 interface BlogCardProps {
-  article: BlogArticle;
+  article: BlogArticleSummary;
   onNavigateRoute: (path: string) => void;
   headingLevel?: 'h2' | 'h3';
 }
@@ -37,6 +37,8 @@ export const BlogCard: React.FC<BlogCardProps> = ({
             <ResilientImage
               src={article.heroImage.src}
               alt={article.heroImage.alt}
+              loading="lazy"
+              sizes="(max-width: 767px) calc(100vw - 48px), 400px"
               fallbackTitle={article.title}
               className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
             />

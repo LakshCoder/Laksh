@@ -4,6 +4,32 @@ import {
   buildCanonicalUrl,
 } from './routes.ts';
 
+const ROUTE_HERO_PRELOADS: Record<
+  string,
+  { base: string; width: number; sizes: string }
+> = {
+  '/': {
+    base: '/src/assets/images/hero_velor_bottle_filled_1797390819348',
+    width: 1376,
+    sizes: '(max-width: 1023px) calc(100vw - 48px), 700px',
+  },
+  '/blog/what-is-vodka': {
+    base: '/src/assets/images/blog_vodka_production_1797388942992',
+    width: 1376,
+    sizes: '(max-width: 1023px) calc(100vw - 48px), 960px',
+  },
+  '/blog/vodka-vs-gin': {
+    base: '/src/assets/images/blog_vodka_vs_gin_1797388942468',
+    width: 1376,
+    sizes: '(max-width: 1023px) calc(100vw - 48px), 960px',
+  },
+  '/blog/vodka-cocktails': {
+    base: '/src/assets/images/blog_vodka_cocktails_1797388944336',
+    width: 1376,
+    sizes: '(max-width: 1023px) calc(100vw - 48px), 960px',
+  },
+};
+
 function escapeHtmlAttr(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -78,6 +104,20 @@ export function applyRouteHeadMetadata(
     meta.description,
   );
 
+  // Remove existing hero image preloads so each route only preloads its own LCP image
+  result = result.replace(
+    /\s*<link\s+[^>]*data-velor-hero-preload=["']true["'][^>]*\/?>/gi,
+    '',
+  );
+
+  if (options.statusCode === 200 && options.canonicalPath) {
+    const preload = ROUTE_HERO_PRELOADS[options.canonicalPath];
+    if (preload) {
+      const preloadTag = `<link rel="preload" as="image" type="image/avif" imagesrcset="${preload.base}-800.avif 800w, ${preload.base}.avif ${preload.width}w" imagesizes="${preload.sizes}" fetchpriority="high" data-velor-hero-preload="true" />`;
+      result = result.replace('</head>', `    ${preloadTag}\n  </head>`);
+    }
+  }
+
   // Always remove any existing canonical tags to guarantee zero duplicates
   result = result.replace(
     /\s*<link\s+[^>]*rel=["']canonical["'][^>]*\/?>/gi,
@@ -94,13 +134,11 @@ export function applyRouteHeadMetadata(
       '</head>',
       `    <link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />\n  </head>`,
     );
-    // Remove noindex robots tag if present on valid indexable pages
     result = result.replace(
       /\s*<meta\s+[^>]*name=["']robots["'][^>]*\/?>/gi,
       '',
     );
   } else {
-    // Error pages (404 / 410) must not carry a homepage canonical or be indexed
     result = result.replace(
       /\s*<meta\s+[^>]*property=["']og:url["'][^>]*\/?>/gi,
       '',

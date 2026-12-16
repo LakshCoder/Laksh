@@ -1,3 +1,4 @@
+import compression from 'compression';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -16,7 +17,10 @@ const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
 const ASSET_EXTENSION_RE =
-  /\.(?:js|mjs|cjs|ts|tsx|jsx|css|map|json|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot|pdf|txt|xml|webmanifest)$/i;
+  /\.(?:js|mjs|cjs|ts|tsx|jsx|css|map|json|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|eot|pdf|txt|xml|webmanifest)$/i;
+
+const IMMUTABLE_ASSET_RE =
+  /\.(?:js|mjs|css|webp|avif|jpe?g|png|svg|woff2?|ico)$/i;
 
 function getFirstHeaderValue(header: string | string[] | undefined): string {
   if (!header) return '';
@@ -28,6 +32,9 @@ async function startServer() {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', true);
+
+  // Enable gzip compression for HTML, JS, CSS, JSON, and SVG payloads
+  app.use(compression({ threshold: 512 }));
 
   let vite: Awaited<ReturnType<(typeof import('vite'))['createServer']>> | null =
     null;
@@ -49,6 +56,24 @@ async function startServer() {
       express.static(distDir, {
         index: false,
         redirect: false,
+        setHeaders: (res, filePath) => {
+          if (filePath.endsWith('.avif')) {
+            res.setHeader('Content-Type', 'image/avif');
+          } else if (filePath.endsWith('.webp')) {
+            res.setHeader('Content-Type', 'image/webp');
+          }
+          if (IMMUTABLE_ASSET_RE.test(filePath)) {
+            res.setHeader(
+              'Cache-Control',
+              'public, max-age=31536000, immutable',
+            );
+          } else {
+            res.setHeader(
+              'Cache-Control',
+              'public, max-age=0, must-revalidate',
+            );
+          }
+        },
       }),
     );
   }
@@ -90,7 +115,6 @@ async function startServer() {
     const queryString =
       queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
 
-    // Combine HTTP->HTTPS, www->non-www, and path redirects into 1 single hop (zero chains)
     if (hasWwwSubdomain || isHttpOnPublicHost) {
       const targetHost = forwardedHost.replace(/^www\./i, '');
       const targetPath =
@@ -125,6 +149,7 @@ async function startServer() {
         res
           .status(410)
           .set('Content-Type', 'text/html; charset=utf-8')
+          .set('Cache-Control', 'no-store')
           .set('X-Robots-Tag', 'noindex, nofollow')
           .send(html);
         return;
@@ -139,6 +164,7 @@ async function startServer() {
         res
           .status(404)
           .set('Content-Type', 'text/html; charset=utf-8')
+          .set('Cache-Control', 'no-store')
           .set('X-Robots-Tag', 'noindex, nofollow')
           .send(html);
         return;
@@ -153,6 +179,7 @@ async function startServer() {
       res
         .status(200)
         .set('Content-Type', 'text/html; charset=utf-8')
+        .set('Cache-Control', 'public, max-age=0, must-revalidate')
         .send(html);
     } catch (err) {
       if (vite) {

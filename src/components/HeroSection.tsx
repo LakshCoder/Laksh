@@ -78,6 +78,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExplore }) => {
               src={BRAND_IMAGES.hero}
               alt="Tall faceted clear crystal-glass VÉLOR premium vodka bottle visibly filled nearly to the shoulder with crystal-clear vodka, brushed champagne-gold spirits cap, and black-and-gold front label on a dark stone bar counter beside an empty crystal rocks glass and carved ice block"
               loading="eager"
+              sizes="(max-width: 1023px) calc(100vw - 48px), 700px"
               fallbackTitle="VÉLOR Bottle Concept"
               className="h-full w-full object-cover object-center lg:h-full"
             />

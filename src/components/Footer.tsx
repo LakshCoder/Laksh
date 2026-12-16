@@ -1,5 +1,5 @@
 import React from 'react';
-import { BLOG_ARTICLES } from '../data/blogArticles';
+import { BLOG_SUMMARIES } from '../data/blogSummaries';
 import { NAV_LINKS } from '../data/brandContent';
 
 interface FooterProps {
@@ -122,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({
               Journal Articles
             </p>
             <ul className="space-y-2.5 text-xs">
-              {BLOG_ARTICLES.map((article) => (
+              {BLOG_SUMMARIES.map((article) => (
                 <li key={article.slug}>
                   <a
                     href={article.urlPath}

@@ -1,7 +1,7 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { BRAND_IMAGES, CRAFT_VALUES } from '../data/brandContent';
 import { ResilientImage } from './ResilientImage';
+import { Reveal } from './Reveal';
 
 export const CraftsmanshipSection: React.FC = () => {
   return (
@@ -53,18 +53,13 @@ export const CraftsmanshipSection: React.FC = () => {
           </div>
 
           {/* Right Macro Study Image */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6"
-          >
+          <Reveal className="lg:col-span-6">
             <div className="relative h-full min-h-[340px] overflow-hidden border border-[#383838] bg-[#121212]">
               <ResilientImage
                 src={BRAND_IMAGES.craftsmanship}
                 alt="Macro study of sculpted faceted crystal vodka bottle shoulders visibly filled with crystal-clear vodka and a crisp liquid meniscus below the neck, smooth brushed champagne-gold spirits cap, and matte-black neck collar with fine gold trim on wet dark slate beside clear ice cubes"
                 loading="lazy"
+                sizes="(max-width: 1023px) calc(100vw - 48px), 600px"
                 fallbackTitle="Packaging Craftsmanship Study"
                 className="h-full w-full object-cover object-center"
               />
@@ -81,7 +76,7 @@ export const CraftsmanshipSection: React.FC = () => {
                 </span>
               </div>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>
