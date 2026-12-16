@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 import { BLOG_ARTICLES, BlogArticle } from '../data/blogArticles';
+import { normalizeCanonicalOrigin } from '../data/routes.ts';
 import { BlogCard } from './BlogCard';
 import { ResilientImage } from './ResilientImage';
 
@@ -26,8 +27,9 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
     onNavigateRoute(path);
   };
 
-  const origin =
-    typeof window !== 'undefined' ? window.location.origin : '';
+  const origin = normalizeCanonicalOrigin(
+    typeof window !== 'undefined' ? window.location.origin : '',
+  );
 
   const structuredData = {
     '@context': 'https://schema.org',

@@ -2,7 +2,13 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { resolveRoutePolicy } from './src/data/routes.ts';
+import { applyRouteHeadMetadata } from './src/data/htmlHead.ts';
+import {
+  DEFAULT_CANONICAL_ORIGIN,
+  isLocalHostname,
+  normalizeCanonicalOrigin,
+  resolveRoutePolicy,
+} from './src/data/routes.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,22 +18,16 @@ const isProduction = process.env.NODE_ENV === 'production';
 const ASSET_EXTENSION_RE =
   /\.(?:js|mjs|cjs|ts|tsx|jsx|css|map|json|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot|pdf|txt|xml|webmanifest)$/i;
 
-function injectErrorRobotsMeta(html: string): string {
-  if (html.includes('name="robots"')) {
-    return html.replace(
-      /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
-      '<meta name="robots" content="noindex, nofollow" />',
-    );
-  }
-  return html.replace(
-    '</head>',
-    '    <meta name="robots" content="noindex, nofollow" />\n  </head>',
-  );
+function getFirstHeaderValue(header: string | string[] | undefined): string {
+  if (!header) return '';
+  const raw = Array.isArray(header) ? header[0] : header;
+  return raw.split(',')[0].trim();
 }
 
 async function startServer() {
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', true);
 
   let vite: Awaited<ReturnType<(typeof import('vite'))['createServer']>> | null =
     null;
@@ -53,7 +53,7 @@ async function startServer() {
     );
   }
 
-  // Handle all GET / HEAD page and unmatched requests with explicit HTTP status codes
+  // Handle GET / HEAD page and unmatched requests with canonicalization & HTTP status codes
   app.use(async (req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       next();
@@ -73,15 +73,42 @@ async function startServer() {
       return;
     }
 
+    const forwardedHost =
+      getFirstHeaderValue(req.headers['x-forwarded-host']) ||
+      getFirstHeaderValue(req.headers.host);
+    const forwardedProto =
+      getFirstHeaderValue(req.headers['x-forwarded-proto']) || req.protocol;
+
+    const isLocalHost = !forwardedHost || isLocalHostname(forwardedHost);
+    const hasWwwSubdomain = /^www\./i.test(forwardedHost);
+    const isHttpOnPublicHost =
+      !isLocalHost && forwardedProto.toLowerCase() === 'http';
+
     const policy = resolveRoutePolicy(rawPath);
 
+    const queryIndex = req.originalUrl.indexOf('?');
+    const queryString =
+      queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+
+    // Combine HTTP->HTTPS, www->non-www, and path redirects into 1 single hop (zero chains)
+    if (hasWwwSubdomain || isHttpOnPublicHost) {
+      const targetHost = forwardedHost.replace(/^www\./i, '');
+      const targetPath =
+        policy.kind === 'redirect' ? policy.target : policy.path;
+      const status = policy.kind === 'redirect' ? policy.status : 301;
+      res.redirect(status, `https://${targetHost}${targetPath}${queryString}`);
+      return;
+    }
+
     if (policy.kind === 'redirect') {
-      const queryIndex = req.originalUrl.indexOf('?');
-      const queryString =
-        queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
       res.redirect(policy.status, `${policy.target}${queryString}`);
       return;
     }
+
+    const preferredOrigin = normalizeCanonicalOrigin(
+      process.env.APP_URL || forwardedHost,
+      DEFAULT_CANONICAL_ORIGIN,
+    );
 
     try {
       let html = fs.readFileSync(rootHtmlPath, 'utf-8');
@@ -90,7 +117,11 @@ async function startServer() {
       }
 
       if (policy.kind === 'gone') {
-        html = injectErrorRobotsMeta(html);
+        html = applyRouteHeadMetadata(html, {
+          origin: preferredOrigin,
+          canonicalPath: null,
+          statusCode: 410,
+        });
         res
           .status(410)
           .set('Content-Type', 'text/html; charset=utf-8')
@@ -100,7 +131,11 @@ async function startServer() {
       }
 
       if (policy.kind === 'not_found') {
-        html = injectErrorRobotsMeta(html);
+        html = applyRouteHeadMetadata(html, {
+          origin: preferredOrigin,
+          canonicalPath: null,
+          statusCode: 404,
+        });
         res
           .status(404)
           .set('Content-Type', 'text/html; charset=utf-8')
@@ -108,6 +143,12 @@ async function startServer() {
           .send(html);
         return;
       }
+
+      html = applyRouteHeadMetadata(html, {
+        origin: preferredOrigin,
+        canonicalPath: policy.path,
+        statusCode: 200,
+      });
 
       res
         .status(200)

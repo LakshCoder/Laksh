@@ -14,7 +14,13 @@ import { BlogIndexPage } from './components/BlogIndexPage';
 import { BlogArticlePage } from './components/BlogArticlePage';
 import { ErrorStatusPage } from './components/ErrorStatusPage';
 import { getArticleBySlug } from './data/blogArticles';
-import { resolveRoutePolicy } from './data/routes.ts';
+import {
+  ERROR_SEO,
+  ROUTE_SEO,
+  buildCanonicalUrl,
+  normalizeCanonicalOrigin,
+  resolveRoutePolicy,
+} from './data/routes.ts';
 
 const SECTION_IDS = [
   'home',
@@ -25,49 +31,6 @@ const SECTION_IDS = [
   'blog',
   'contact',
 ];
-
-const PAGE_SEO = {
-  home: {
-    title: 'VÉLOR | Premium Vodka Brand Concept & Vodka in India',
-    description:
-      'Explore VÉLOR, a luxury premium vodka concept for vodka in India featuring faceted crystal bottle design, visual identity, and educational spirits guides.',
-  },
-  aboutUs: {
-    title: 'About Us | VÉLOR Premium Vodka Brand Concept in India',
-    description:
-      'Discover VÉLOR, an academic premium vodka concept created for vodka in India, celebrating dark-luxury minimalism, editorial stillness, and refined design.',
-  },
-  brandStory: {
-    title: 'Brand Story | VÉLOR Luxury Vodka & Design Vision',
-    description:
-      'Read the VÉLOR premium vodka brand story—an editorial study pairing architectural crystal glass, brushed champagne gold, and modern hospitality poise.',
-  },
-  products: {
-    title: 'Products | VÉLOR Premium Vodka Bottle & Packaging Study',
-    description:
-      'Inspect VÉLOR Signature Collection premium vodka packaging crafted for vodka in India—featuring a crystal bottle, gold cap, matte label, and presentation box.',
-  },
-  contact: {
-    title: 'Contact VÉLOR | Premium Vodka in India Concept Enquiries',
-    description:
-      'Contact the VÉLOR team for feedback on our premium vodka in India design study, crystal bottle packaging concept, and educational spirits brand showcase.',
-  },
-  blogIndex: {
-    title: 'VÉLOR Premium Vodka Blog | Vodka in India, Craft & Cocktails',
-    description:
-      'Browse the VÉLOR premium vodka blog for guides on what vodka is made from, vodka vs gin differences, popular vodka cocktails, and vodka culture in India.',
-  },
-  notFound: {
-    title: '404 Page Not Found | VÉLOR',
-    description:
-      'The requested page could not be found on VÉLOR. Explore our active brand showcase, product packaging study, and educational spirits guides.',
-  },
-  gone: {
-    title: '410 Content Permanently Removed | VÉLOR',
-    description:
-      'This URL has been permanently removed. VÉLOR is a non-commercial vodka brand concept showcase with no online store or retail checkout.',
-  },
-} as const;
 
 function resolveInitialPathname(): string {
   const raw = window.location.pathname || '/';
@@ -91,16 +54,28 @@ function setMetaContent(selector: string, content: string) {
 }
 
 function setCanonicalUrl(pathname: string | null) {
-  const existing = document.querySelector('link[rel="canonical"]');
+  const existingTags = Array.from(
+    document.querySelectorAll('link[rel="canonical"]'),
+  );
+
+  // Deduplicate if more than one canonical tag ever exists
+  existingTags.slice(1).forEach((el) => el.remove());
+  const existing = existingTags[0] ?? null;
+
   if (!pathname) {
     if (existing) {
       existing.remove();
     }
-    setMetaContent('meta[property="og:url"]', window.location.href);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.remove();
+    }
     return;
   }
 
-  const canonicalHref = `${window.location.origin}${pathname === '/' ? '/' : pathname}`;
+  const preferredOrigin = normalizeCanonicalOrigin(window.location.origin);
+  const canonicalHref = buildCanonicalUrl(preferredOrigin, pathname);
+
   let canonical = existing;
   if (!canonical) {
     canonical = document.createElement('link');
@@ -108,7 +83,14 @@ function setCanonicalUrl(pathname: string | null) {
     document.head.appendChild(canonical);
   }
   canonical.setAttribute('href', canonicalHref);
-  setMetaContent('meta[property="og:url"]', canonicalHref);
+
+  let ogUrl = document.querySelector('meta[property="og:url"]');
+  if (!ogUrl) {
+    ogUrl = document.createElement('meta');
+    ogUrl.setAttribute('property', 'og:url');
+    document.head.appendChild(ogUrl);
+  }
+  ogUrl.setAttribute('content', canonicalHref);
 }
 
 function setRobotsMeta(isErrorPage: boolean) {
@@ -176,16 +158,16 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Update SEO metadata, robots directive, and canonical URL per active route
+  // Update SEO metadata, robots directive, and single self-referencing HTTPS canonical URL
   useEffect(() => {
-    let meta: { title: string; description: string } = PAGE_SEO.home;
+    let meta: { title: string; description: string } = ROUTE_SEO['/'];
     let canonicalPath: string | null = '/';
 
     if (isGonePage) {
-      meta = PAGE_SEO.gone;
+      meta = ERROR_SEO.gone;
       canonicalPath = null;
     } else if (isNotFoundPage) {
-      meta = PAGE_SEO.notFound;
+      meta = ERROR_SEO.notFound;
       canonicalPath = null;
     } else if (articleMatch) {
       meta = {
@@ -193,21 +175,9 @@ export default function App() {
         description: articleMatch.metaDescription,
       };
       canonicalPath = articleMatch.urlPath;
-    } else if (isBlogIndex) {
-      meta = PAGE_SEO.blogIndex;
-      canonicalPath = '/blog';
-    } else if (isAboutPage) {
-      meta = PAGE_SEO.aboutUs;
-      canonicalPath = '/about-us';
-    } else if (isBrandStoryPage) {
-      meta = PAGE_SEO.brandStory;
-      canonicalPath = '/brand-story';
-    } else if (isProductsPage) {
-      meta = PAGE_SEO.products;
-      canonicalPath = '/products';
-    } else if (isContactPage) {
-      meta = PAGE_SEO.contact;
-      canonicalPath = '/contact';
+    } else if (ROUTE_SEO[pathname]) {
+      meta = ROUTE_SEO[pathname];
+      canonicalPath = pathname;
     }
 
     document.title = meta.title;
@@ -219,12 +189,8 @@ export default function App() {
     setRobotsMeta(isErrorPage);
     setCanonicalUrl(canonicalPath);
   }, [
+    pathname,
     articleMatch,
-    isBlogIndex,
-    isAboutPage,
-    isBrandStoryPage,
-    isProductsPage,
-    isContactPage,
     isGonePage,
     isNotFoundPage,
     isErrorPage,

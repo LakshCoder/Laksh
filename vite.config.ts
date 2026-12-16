@@ -3,15 +3,20 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {applyRouteHeadMetadata} from './src/data/htmlHead.ts';
+import {
+  DEFAULT_CANONICAL_ORIGIN,
+  VALID_ROUTES,
+  normalizeCanonicalOrigin,
+} from './src/data/routes.ts';
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets into dist/ and generates route-specific HTML files
+      // with self-referencing HTTPS canonical tags and dist/404.html for static hosts.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -25,10 +30,38 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
           const distIndex = path.resolve(distDir, 'index.html');
-          const dist404 = path.resolve(distDir, '404.html');
           if (fs.existsSync(distIndex)) {
-            fs.copyFileSync(distIndex, dist404);
+            const baseHtml = fs.readFileSync(distIndex, 'utf-8');
+            const preferredOrigin = normalizeCanonicalOrigin(
+              process.env.APP_URL ||
+                (process.env.VERCEL_PROJECT_PRODUCTION_URL
+                  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+                  : ''),
+              DEFAULT_CANONICAL_ORIGIN,
+            );
+
+            for (const routePath of VALID_ROUTES) {
+              const routeHtml = applyRouteHeadMetadata(baseHtml, {
+                origin: preferredOrigin,
+                canonicalPath: routePath,
+                statusCode: 200,
+              });
+              const outFile =
+                routePath === '/'
+                  ? distIndex
+                  : path.resolve(distDir, `${routePath.slice(1)}.html`);
+              fs.mkdirSync(path.dirname(outFile), {recursive: true});
+              fs.writeFileSync(outFile, routeHtml, 'utf-8');
+            }
+
+            const html404 = applyRouteHeadMetadata(baseHtml, {
+              origin: preferredOrigin,
+              canonicalPath: null,
+              statusCode: 404,
+            });
+            fs.writeFileSync(path.resolve(distDir, '404.html'), html404, 'utf-8');
           }
         },
       },

@@ -6,6 +6,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "^www\\.(?<domain>.+)$"
+        }
+      ],
+      "destination": "https://$domain/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/about",
       "destination": "/about-us",
       "statusCode": 301
@@ -69,35 +80,35 @@
   "rewrites": [
     {
       "source": "/about-us",
-      "destination": "/index.html"
+      "destination": "/about-us.html"
     },
     {
       "source": "/brand-story",
-      "destination": "/index.html"
+      "destination": "/brand-story.html"
     },
     {
       "source": "/products",
-      "destination": "/index.html"
+      "destination": "/products.html"
     },
     {
       "source": "/contact",
-      "destination": "/index.html"
+      "destination": "/contact.html"
     },
     {
       "source": "/blog",
-      "destination": "/index.html"
+      "destination": "/blog.html"
     },
     {
       "source": "/blog/what-is-vodka",
-      "destination": "/index.html"
+      "destination": "/blog/what-is-vodka.html"
     },
     {
       "source": "/blog/vodka-vs-gin",
-      "destination": "/index.html"
+      "destination": "/blog/vodka-vs-gin.html"
     },
     {
       "source": "/blog/vodka-cocktails",
-      "destination": "/index.html"
+      "destination": "/blog/vodka-cocktails.html"
     }
   ]
 }
