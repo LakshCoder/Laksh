@@ -45,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
         {/* Zone 2: 5 concise single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7"
+          className="hidden lg:flex items-center gap-6"
         >
           {NAV_LINKS.map((item) => {
             const isActive = activeSection === item.id;
@@ -72,12 +72,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action + mobile drawer trigger */}
+        {/* Zone 3: 1 primary action + mobile/tablet drawer trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#contact"
             onClick={(e) => handleLinkClick(e, 'contact')}
-            className="hidden md:inline-flex items-center justify-center border border-[#C5A46D]/70 px-5 py-2 text-xs font-medium uppercase tracking-[0.16em] text-[#C5A46D] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#C5A46D] hover:text-[#090909]"
+            className="hidden lg:inline-flex items-center justify-center border border-[#C5A46D]/70 px-5 py-2 text-xs font-medium uppercase tracking-[0.16em] text-[#C5A46D] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#C5A46D] hover:text-[#090909]"
           >
             Contact
           </a>
@@ -88,18 +88,18 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center border border-[#383838] text-[#E8E4DC] transition-colors duration-200 hover:border-[#C5A46D] hover:text-[#C5A46D] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border border-[#383838] text-[#E8E4DC] transition-colors duration-200 hover:border-[#C5A46D] hover:text-[#C5A46D] lg:hidden"
           >
             {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       {mobileOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="border-t border-[#383838] bg-[#090909] px-6 py-6 md:hidden"
+          className="border-t border-[#383838] bg-[#090909] px-6 py-6 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => {

@@ -14,6 +14,9 @@ export const LegalModal: React.FC<LegalModalProps> = ({
   useEffect(() => {
     if (!documentId) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -21,7 +24,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [documentId, onClose]);
 
   if (!documentId) return null;

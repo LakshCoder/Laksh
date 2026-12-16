@@ -93,7 +93,7 @@ export const ProductSection: React.FC = () => {
                         aria-controls={`panel-${item.id}`}
                         id={`tab-${item.id}`}
                         onClick={() => setSelectedId(item.id)}
-                        className={`min-h-[44px] border px-3 py-2 text-left text-xs uppercase tracking-[0.14em] whitespace-nowrap truncate transition-colors duration-200 ${
+                        className={`min-h-[44px] border px-2.5 py-2 text-left text-[11px] uppercase tracking-[0.1em] whitespace-nowrap truncate transition-colors duration-200 sm:px-3 sm:text-xs sm:tracking-[0.14em] ${
                           isSelected
                             ? 'border-[#C5A46D] bg-[#C5A46D]/12 text-[#C5A46D]'
                             : 'border-[#383838] bg-transparent text-[#E8E4DC]/75 hover:border-[#C5A46D]/50 hover:text-[#E8E4DC]'
