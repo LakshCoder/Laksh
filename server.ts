@@ -10,6 +10,10 @@ import {
   normalizeCanonicalOrigin,
   resolveRoutePolicy,
 } from './src/data/routes.ts';
+import {
+  generateRobotsTxt,
+  generateSitemapXml,
+} from './src/data/seoFiles.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -33,8 +37,48 @@ async function startServer() {
   app.disable('x-powered-by');
   app.set('trust proxy', true);
 
-  // Enable gzip compression for HTML, JS, CSS, JSON, and SVG payloads
+  // Enable gzip compression for HTML, JS, CSS, JSON, XML, and SVG payloads
   app.use(compression({ threshold: 512 }));
+
+  // Serve dynamic XML Sitemap and Robots.txt anchored to the canonical HTTPS domain
+  app.get(['/sitemap.xml', '/robots.txt'], (req, res) => {
+    const forwardedHost =
+      getFirstHeaderValue(req.headers['x-forwarded-host']) ||
+      getFirstHeaderValue(req.headers.host);
+    const forwardedProto =
+      getFirstHeaderValue(req.headers['x-forwarded-proto']) || req.protocol;
+
+    const isLocalHost = !forwardedHost || isLocalHostname(forwardedHost);
+    const hasWwwSubdomain = /^www\./i.test(forwardedHost);
+    const isHttpOnPublicHost =
+      !isLocalHost && forwardedProto.toLowerCase() === 'http';
+
+    if (hasWwwSubdomain || isHttpOnPublicHost) {
+      const targetHost = forwardedHost.replace(/^www\./i, '');
+      res.redirect(301, `https://${targetHost}${req.path}`);
+      return;
+    }
+
+    const preferredOrigin = normalizeCanonicalOrigin(
+      process.env.APP_URL || forwardedHost,
+      DEFAULT_CANONICAL_ORIGIN,
+    );
+
+    if (req.path === '/sitemap.xml') {
+      res
+        .status(200)
+        .set('Content-Type', 'application/xml; charset=utf-8')
+        .set('Cache-Control', 'public, max-age=3600, must-revalidate')
+        .send(generateSitemapXml(preferredOrigin));
+      return;
+    }
+
+    res
+      .status(200)
+      .set('Content-Type', 'text/plain; charset=utf-8')
+      .set('Cache-Control', 'public, max-age=3600, must-revalidate')
+      .send(generateRobotsTxt(preferredOrigin));
+  });
 
   let vite: Awaited<ReturnType<(typeof import('vite'))['createServer']>> | null =
     null;

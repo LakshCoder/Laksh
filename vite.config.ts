@@ -9,14 +9,15 @@ import {
   VALID_ROUTES,
   normalizeCanonicalOrigin,
 } from './src/data/routes.ts';
+import {generateRobotsTxt, generateSitemapXml} from './src/data/seoFiles.ts';
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ and generates route-specific HTML files
-      // with self-referencing HTTPS canonical tags and dist/404.html for static hosts.
+      // Copies src/assets into dist/ and generates route-specific HTML files,
+      // dist/404.html, dist/sitemap.xml, and dist/robots.txt for static hosts.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -31,16 +32,17 @@ export default defineConfig(() => {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
 
+          const preferredOrigin = normalizeCanonicalOrigin(
+            process.env.APP_URL ||
+              (process.env.VERCEL_PROJECT_PRODUCTION_URL
+                ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+                : ''),
+            DEFAULT_CANONICAL_ORIGIN,
+          );
+
           const distIndex = path.resolve(distDir, 'index.html');
           if (fs.existsSync(distIndex)) {
             const baseHtml = fs.readFileSync(distIndex, 'utf-8');
-            const preferredOrigin = normalizeCanonicalOrigin(
-              process.env.APP_URL ||
-                (process.env.VERCEL_PROJECT_PRODUCTION_URL
-                  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-                  : ''),
-              DEFAULT_CANONICAL_ORIGIN,
-            );
 
             for (const routePath of VALID_ROUTES) {
               const routeHtml = applyRouteHeadMetadata(baseHtml, {
@@ -62,6 +64,17 @@ export default defineConfig(() => {
               statusCode: 404,
             });
             fs.writeFileSync(path.resolve(distDir, '404.html'), html404, 'utf-8');
+
+            fs.writeFileSync(
+              path.resolve(distDir, 'sitemap.xml'),
+              generateSitemapXml(preferredOrigin),
+              'utf-8',
+            );
+            fs.writeFileSync(
+              path.resolve(distDir, 'robots.txt'),
+              generateRobotsTxt(preferredOrigin),
+              'utf-8',
+            );
           }
         },
       },
