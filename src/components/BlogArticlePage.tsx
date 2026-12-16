@@ -31,20 +31,40 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
 
   const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: article.title,
-    description: article.metaDescription,
-    image: `${origin}${article.heroImage.src}`,
-    url: `${origin}${article.urlPath}`,
-    author: {
-      '@type': 'Organization',
-      name: 'VÉLOR Editorial',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'VÉLOR',
-    },
-    articleSection: article.category,
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: article.title,
+        description: article.metaDescription,
+        image: `${origin}${article.heroImage.src}`,
+        url: `${origin}${article.urlPath}`,
+        author: {
+          '@type': 'Organization',
+          name: 'VÉLOR Editorial',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'VÉLOR',
+        },
+        articleSection: article.category,
+      },
+      ...(article.faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              url: `${origin}${article.urlPath}`,
+              mainEntity: article.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
   };
 
   return (
@@ -234,6 +254,39 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
                 </p>
               ))}
             </section>
+
+            {/* Frequently Asked Questions (AEO / GEO) */}
+            {article.faqs.length > 0 && (
+              <section
+                aria-labelledby="article-faq-heading"
+                className="space-y-6 border-t border-[#383838]/60 pt-8"
+              >
+                <div className="space-y-2">
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#C5A46D]">
+                    Quick Reference · Q&amp;A
+                  </p>
+                  <h2
+                    id="article-faq-heading"
+                    className="font-serif text-[clamp(1.65rem,2.6vw,2.25rem)] font-medium leading-snug tracking-[0.03em] text-[#E8E4DC]"
+                  >
+                    Frequently Asked Questions
+                  </h2>
+                </div>
+
+                <div className="divide-y divide-[#383838]/60 border-y border-[#383838]/60">
+                  {article.faqs.map((faq) => (
+                    <div key={faq.question} className="space-y-2.5 py-6">
+                      <h3 className="font-serif text-xl font-medium tracking-wide text-[#C5A46D] sm:text-2xl">
+                        {faq.question}
+                      </h3>
+                      <p className="text-[16px] leading-[1.75] text-[#E8E4DC]/85">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Contextual Internal Links */}
             <nav

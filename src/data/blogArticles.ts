@@ -18,6 +18,11 @@ export interface ArticleSection {
   inlineImage?: ArticleImage;
 }
 
+export interface ArticleFAQ {
+  question: string;
+  answer: string;
+}
+
 export interface BlogArticle {
   slug: string;
   urlPath: string;
@@ -53,6 +58,7 @@ export interface BlogArticle {
     href: string;
     summary: string;
   }[];
+  faqs: ArticleFAQ[];
 }
 
 export const BLOG_IMAGES = {
@@ -213,6 +219,38 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Review the faceted crystal vessel, champagne-gold closure, and matte-black presentation case.',
       },
     ],
+    faqs: [
+      {
+        question: 'What is vodka made from?',
+        answer:
+          'Vodka is traditionally distilled from fermented agricultural crops rich in natural starch or sugar. The most common ingredients are cereal grains such as winter wheat, rye, corn, and malted barley, alongside potatoes. Some craft producers also use grapes, sugar beets, or molasses before blending the high-proof distillate with purified water to reach bottling strength.',
+      },
+      {
+        question: 'How is vodka produced?',
+        answer:
+          'Vodka production begins by mashing cooked grains or potatoes with enzymes to convert starches into fermentable sugars. Distiller’s yeast then ferments the sweet liquid into an alcoholic wash. Next, continuous column stills rectify the spirit to roughly 95% ABV, separating harsh heads and tails before activated charcoal filtration and pure water dilution.',
+      },
+      {
+        question: 'Does vodka contain sugar?',
+        answer:
+          'Pure, unflavoured vodka contains zero sugar and zero carbohydrates after distillation. During fermentation, yeast converts natural plant starches and sugars into ethanol, and distillation leaves behind non-volatile solids. Only water is typically added prior to bottling, though flavoured or sweetened commercial expressions may contain added sugars or syrups listed by producers.',
+      },
+      {
+        question: 'What is the alcohol content of vodka?',
+        answer:
+          'Most standard and premium vodka bottles range between 37.5% and 40% alcohol by volume (ABV), equivalent to 75 to 80 proof in the United States. European Union rules set a minimum of 37.5% ABV, whereas US standards require at least 40% ABV. Specialty or cask-strength expressions occasionally reach 50% ABV or higher.',
+      },
+      {
+        question: 'How is vodka different from other spirits?',
+        answer:
+          'Unlike whisky, rum, or brandy, vodka is unaged and rectified to high proof so oak tannins, peat smoke, or heavy congeners do not dominate the glass. Compared with gin, unflavoured vodka omits juniper and botanicals, prioritising crystal clarity, clean grain or potato texture, and balanced mineral water dilution across cocktails and neat serves.',
+      },
+      {
+        question: 'Why does water quality matter in premium vodka?',
+        answer:
+          'Because bottled vodka is roughly 60% water and 40% ethanol, water purity directly shapes clarity and mouthfeel. Distillers use deionised, spring, or glacial water low in excess calcium and magnesium to prevent cloudiness or chalky bitterness, creating a smoother finish that pairs cleanly with ice and fresh mixers across vodka in India and globally.',
+      },
+    ],
   },
   {
     slug: 'vodka-vs-gin',
@@ -363,6 +401,38 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         href: '/about-us',
         summary:
           'Understand the design principles behind our fictional luxury vodka concept.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between vodka and gin?',
+        answer:
+          'The primary difference between vodka and gin is botanical flavouring, specifically juniper. Both spirits usually start as high-proof neutral grain alcohol, but vodka is filtered and diluted for crisp neutrality and smooth texture. Gin re-distills or infuses that neutral base with juniper berries and complementary spices, producing a fragrant, pine-driven flavour profile.',
+      },
+      {
+        question: 'Which ingredients are used in gin?',
+        answer:
+          'Every legal gin begins with a neutral agricultural spirit base—commonly wheat, barley, or corn—combined with juniper berries as the required dominant botanical. Distillers then layer botanicals such as coriander seed, angelica root, orris root, dried lemon and bitter orange peels, cardamom, cassia bark, and floral petals depending on the regional style.',
+      },
+      {
+        question: 'Is vodka more neutral in flavour than gin?',
+        answer:
+          'Yes, traditional unflavoured vodka is significantly more neutral in flavour and aroma than gin. While well-made vodka preserves subtle textural differences from wheat, rye, or potatoes alongside mineral water softness, it omits added botanicals. Gin intentionally showcases expressive juniper, citrus oil, and warm herbal aromatics that remain prominent even when mixed.',
+      },
+      {
+        question: 'How are vodka and gin produced?',
+        answer:
+          'Vodka is fermented from grain or potatoes and rectified through tall multi-plate column stills to remove impurities, followed by charcoal polishing and pure water dilution. Gin makers typically take rectified neutral spirit and redistill it inside a copper pot still—or pass vapour through botanical baskets—to extract delicate essential oils without carbon stripping.',
+      },
+      {
+        question: 'Can vodka and gin be used in the same cocktails?',
+        answer:
+          'Vodka and gin can substitute for each other in several classic structures, though the drink’s character shifts noticeably. A Vodka Martini tastes clean, icy, and spirit-forward with citrus oil brightness, whereas a Gin Martini emphasises dry juniper and herbal depth. Both spirits work well in stirred aperitifs, sours, and crisp tonic highballs.',
+      },
+      {
+        question: 'How should adults choose between vodka and gin for hosting?',
+        answer:
+          'Legal-age hosts often choose premium vodka when serving guests who prefer clean, adaptable cocktails paired with fresh juices, ginger beer, or espresso. Gin suits palates drawn to crisp botanical complexity in Gin and Tonics or Negronis. Stocking both spirits, alongside sparkling non-alcoholic mixers and water, thoughtfully covers diverse preferences for vodka in India.',
       },
     ],
   },
@@ -530,6 +600,38 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         href: '/contact',
         summary:
           'Share questions or academic feedback on our vodka in India hospitality concept.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What are some classic vodka cocktails?',
+        answer:
+          'Timeless and popular vodka cocktails include the Vodka Martini, Moscow Mule, Cosmopolitan, Espresso Martini, Bloody Mary, and crisp Vodka Soda. Because well-crafted vodka provides clean alcohol structure and silky body without heavy barrel spice, it highlights dry vermouth, spicy ginger beer, tart cranberry, or freshly brewed espresso across varied hospitality settings.',
+      },
+      {
+        question: 'What ingredients are commonly used in vodka cocktails?',
+        answer:
+          'Classic vodka cocktail recipes rely on fresh, balanced accompaniments rather than overly sweet syrups. Frequent ingredients include freshly squeezed lime, lemon, or grapefruit juice, dry vermouth, orange liqueur, chilled ginger beer, carbonated soda water, tomato juice, and freshly pulled espresso. High-density clear bar ice and fresh citrus peels provide essential temperature and aroma.',
+      },
+      {
+        question: 'What is a vodka-based mocktail alternative?',
+        answer:
+          'Because mocktails contain zero alcohol, a vodka-style mocktail recreates crisp mouthfeel and botanical brightness without distilled spirit. Popular zero-proof serves include a Virgin Moscow Mule made with fresh lime juice, muddled cucumber, and spicy ginger beer, or a chilled espresso tonic over clear ice—delivering adult glassware presentation for non-drinking guests.',
+      },
+      {
+        question: 'How should alcoholic beverages be served responsibly?',
+        answer:
+          'Responsible hosting begins with strict verification that guests meet the legal drinking age in their jurisdiction, such as 18+, 21+, or 25+ depending on regional laws. Measure pours with a graduated jigger (typically 30 ml to 45 ml), pair drinks with savoury food, provide chilled water continuously, and encourage safe rideshare or designated drivers.',
+      },
+      {
+        question: 'What is the difference between a cocktail and a mocktail?',
+        answer:
+          'The essential difference between a cocktail and a mocktail is alcohol content. A classic cocktail incorporates one or more distilled spirits, wines, or liqueurs balanced with mixers, citrus, and bitters. A mocktail omits all alcoholic ingredients completely, relying on fresh juices, botanical teas, spices, and sparkling water to create an inclusive zero-proof beverage.',
+      },
+      {
+        question: 'Why does ice quality matter in popular vodka cocktails?',
+        answer:
+          'Ice controls both chilling speed and dilution balance inside popular vodka cocktails. Large, dense, crystal-clear cubes melt more slowly than cloudy, porous freezer ice, keeping Vodka Sodas and neat pours chilled without turning watery. Whether serving classic recipes globally or modern vodka in India, pre-chilled glassware and solid ice protect crisp flavour.',
       },
     ],
   },
