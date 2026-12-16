@@ -24,13 +24,14 @@ const SECTION_IDS = [
   'contact',
 ];
 
-const HOME_TITLE = 'VÉLOR | Elegance in Every Detail — Fictional Vodka Concept';
+const HOME_TITLE = 'VÉLOR | Premium Vodka & Luxury Vodka Brand Concept';
 const HOME_DESCRIPTION =
-  'Editorial brand showcase and visual identity presentation for VÉLOR, a fictional non-commercial premium vodka student branding concept.';
+  'Explore VÉLOR, a luxury vodka brand concept featuring faceted crystal bottle design, brand story, visual identity, and educational spirits articles.';
 
-const BLOG_INDEX_TITLE = 'The VÉLOR Journal | Vodka Craft, Culture & Mixology';
+const BLOG_INDEX_TITLE =
+  'VÉLOR Premium Vodka Blog | Craft, Comparisons & Cocktails';
 const BLOG_INDEX_DESCRIPTION =
-  'Educational articles from VÉLOR exploring vodka production, spirit comparisons, classic cocktails, and responsible serving for legal-age adults.';
+  'Read the VÉLOR Premium Vodka Blog covering what vodka is made of, vodka vs gin differences, classic vodka cocktails, and responsible serving guides.';
 
 function normalizePathname(rawPath: string): string {
   const clean = rawPath.replace(/\/+$/, '');

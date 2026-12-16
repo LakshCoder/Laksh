@@ -22,13 +22,14 @@ export const CraftsmanshipSection: React.FC = () => {
                 id="craftsmanship-heading"
                 className="font-serif text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[0.06em] text-[#E8E4DC] [text-wrap:balance]"
               >
-                PRECISION IN EVERY DETAIL.
+                PRECISION IN EVERY DETAIL: VODKA BOTTLE CRAFTSMANSHIP.
               </h2>
               <p className="max-w-xl text-[15px] leading-relaxed text-[#E8E4DC]/80">
-                Our design direction treats packaging as quiet architecture.
-                Rather than making unverified production or provenance claims,
-                VÉLOR articulates craftsmanship through deliberate proportion,
-                material finish, and disciplined visual restraint.
+                Our minimalist vodka bottle design treats packaging as quiet
+                architecture. Rather than making unverified production or
+                provenance claims, VÉLOR expresses craftsmanship through
+                deliberate proportion, material finish, and disciplined visual
+                restraint.
               </p>
             </div>
 

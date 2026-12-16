@@ -36,20 +36,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExplore }) => {
                 className="font-serif text-[clamp(3.25rem,6vw,5.25rem)] font-medium leading-[0.95] tracking-[0.14em] text-[#C5A46D]"
               >
                 VÉLOR
+                <span className="mt-4 block font-sans text-xs font-medium uppercase tracking-[0.24em] text-[#E8E4DC]">
+                  Premium Vodka · Elegance in Every Detail
+                </span>
               </h1>
-
-              <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#E8E4DC]">
-                ELEGANCE IN EVERY DETAIL.
-              </p>
             </div>
 
             <div className="h-px w-16 bg-[#C5A46D]/60" aria-hidden="true" />
 
             <p className="max-w-md text-[15px] leading-relaxed text-[#E8E4DC]/85">
-              A dark-luxury visual identity and packaging presentation exploring
-              architectural bottle geometry, minimal typography, and quiet
-              material contrast. Created strictly as a non-commercial academic
-              concept.
+              A luxury vodka brand concept and visual identity presentation
+              exploring faceted crystal bottle design, minimal typography, and
+              quiet material contrast—created strictly as a non-commercial
+              academic study.
             </p>
           </div>
 

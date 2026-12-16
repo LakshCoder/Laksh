@@ -21,20 +21,20 @@ export const ProductSection: React.FC = () => {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="mb-3 text-xs uppercase tracking-[0.22em] text-[#C5A46D]">
-              Our Vodka · Conceptual Packaging
+              Our Vodka · Conceptual Products
             </p>
             <h2
               id="product-heading"
               className="font-serif text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[0.06em] text-[#E8E4DC] [text-wrap:balance]"
             >
-              THE SIGNATURE COLLECTION.
+              THE SIGNATURE COLLECTION: PREMIUM VODKA PACKAGING.
             </h2>
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#A8A296]">
-            A study in traditional spirits proportions—combining a weighted
-            faceted crystal vessel, champagne-gold bar-top closure, matte-black
-            label, and rigid presentation box.
+            A luxury vodka bottle concept built on classic spirits proportions—combining
+            a weighted faceted crystal vessel, champagne-gold bar-top closure,
+            matte-black label, and rigid presentation box.
           </p>
         </div>
 

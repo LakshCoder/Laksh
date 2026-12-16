@@ -135,12 +135,12 @@ export const ContactSection: React.FC = () => {
                 id="contact-heading"
                 className="font-serif text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[0.06em] text-[#E8E4DC] [text-wrap:balance]"
               >
-                Academic &amp; Design Enquiries.
+                Contact VÉLOR: Premium Vodka Concept Enquiries.
               </h2>
               <p className="text-[15px] leading-relaxed text-[#E8E4DC]/80">
                 Use the demonstration form to review client-side input
-                validation and confirmation behaviour for the VÉLOR concept
-                website.
+                validation and share academic or visual identity feedback on the
+                VÉLOR luxury vodka brand concept.
               </p>
             </div>
 

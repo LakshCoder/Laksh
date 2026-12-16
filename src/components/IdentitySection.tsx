@@ -40,14 +40,14 @@ export const IdentitySection: React.FC = () => {
               id="identity-heading"
               className="font-serif text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[0.06em] text-[#E8E4DC] [text-wrap:balance]"
             >
-              DESIGNED TO BE DISTINCTIVE.
+              DESIGNED TO BE DISTINCTIVE: LUXURY VODKA IDENTITY.
             </h2>
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#A8A296]">
-            A cohesive dark-luxury design language uniting the serif wordmark,
-            faceted V monogram, restrained four-tone palette, typographic
-            hierarchy, and spirits-bottle geometry.
+            A cohesive dark-luxury spirits identity uniting the VÉLOR serif
+            wordmark, faceted V monogram, restrained four-tone palette,
+            typographic hierarchy, and crystal bottle geometry.
           </p>
         </div>
 
