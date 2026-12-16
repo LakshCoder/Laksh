@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import { CheckCircle2, RotateCcw } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, RotateCcw } from 'lucide-react';
+
+interface ContactSectionProps {
+  standalonePage?: boolean;
+  onNavigateRoute?: (path: string) => void;
+}
 
 interface FormValues {
   name: string;
@@ -52,7 +57,10 @@ function validateForm(values: FormValues): FormErrors {
   return errors;
 }
 
-export const ContactSection: React.FC = () => {
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  standalonePage = false,
+  onNavigateRoute,
+}) => {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<keyof FormValues, boolean>>({
@@ -62,6 +70,15 @@ export const ContactSection: React.FC = () => {
     message: false,
   });
   const [submittedData, setSubmittedData] = useState<FormValues | null>(null);
+
+  const HeadingTag = standalonePage ? 'h1' : 'h2';
+
+  const handleBack = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!onNavigateRoute) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigateRoute('/');
+  };
 
   const handleChange = (
     field: keyof FormValues,
@@ -124,6 +141,17 @@ export const ContactSection: React.FC = () => {
       className="scroll-mt-16 bg-[#090909] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
+        {standalonePage && (
+          <a
+            href="/"
+            onClick={handleBack}
+            className="mb-8 inline-flex min-h-[44px] items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#A8A296] transition-colors hover:text-[#C5A46D]"
+          >
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Back to VÉLOR Showcase</span>
+          </a>
+        )}
+
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Context Column */}
           <div className="flex flex-col justify-between space-y-8 lg:col-span-5">
@@ -131,16 +159,18 @@ export const ContactSection: React.FC = () => {
               <p className="text-xs uppercase tracking-[0.22em] text-[#C5A46D]">
                 Contact · Project Enquiry
               </p>
-              <h2
+              <HeadingTag
                 id="contact-heading"
                 className="font-serif text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[0.06em] text-[#E8E4DC] [text-wrap:balance]"
               >
-                Contact VÉLOR: Premium Vodka Concept Enquiries.
-              </h2>
+                {standalonePage
+                  ? 'Contact VÉLOR: Premium Vodka in India Enquiries.'
+                  : 'Contact VÉLOR: Premium Vodka Concept Enquiries.'}
+              </HeadingTag>
               <p className="text-[15px] leading-relaxed text-[#E8E4DC]/80">
                 Use the demonstration form to review client-side input
                 validation and share academic or visual identity feedback on the
-                VÉLOR luxury vodka brand concept.
+                VÉLOR luxury vodka brand concept for vodka in India.
               </p>
             </div>
 

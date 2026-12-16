@@ -57,7 +57,52 @@ export const Footer: React.FC<FooterProps> = ({
                   Home
                 </a>
               </li>
-              {NAV_LINKS.map((item) => (
+              <li>
+                <a
+                  href="/about"
+                  onClick={(e) => handleLink(e, '/about')}
+                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                >
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/brand-story"
+                  onClick={(e) => handleLink(e, '/brand-story')}
+                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                >
+                  Brand Story
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/products"
+                  onClick={(e) => handleLink(e, '/products')}
+                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                >
+                  Products
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/blog"
+                  onClick={(e) => handleLink(e, '/blog')}
+                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                >
+                  Blog
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/contact"
+                  onClick={(e) => handleLink(e, '/contact')}
+                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                >
+                  Contact
+                </a>
+              </li>
+              {NAV_LINKS.filter((item) => item.id === 'craftsmanship' || item.id === 'our-identity').map((item) => (
                 <li key={item.id}>
                   <a
                     href={item.href}
@@ -68,15 +113,6 @@ export const Footer: React.FC<FooterProps> = ({
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="/#contact"
-                  onClick={(e) => handleLink(e, '/#contact')}
-                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
-                >
-                  Contact
-                </a>
-              </li>
             </ul>
           </div>
 

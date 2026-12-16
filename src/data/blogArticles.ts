@@ -60,15 +60,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'what-is-vodka-ingredients-and-production-process',
     urlPath: '/blog/what-is-vodka-ingredients-and-production-process',
-    title: 'What Is Vodka? Understanding Its Ingredients and Production Process.',
-    seoTitle: 'What Is Vodka? Ingredients & Production Process | VÉLOR Journal',
+    title: 'What Is Vodka Made From? Ingredients and Production Process.',
+    seoTitle:
+      'What Is Vodka Made From? Ingredients & Production | VÉLOR Premium Vodka',
     metaDescription:
-      'Explore what vodka is made from and how fermentation, column distillation, filtration, and dilution create its signature clarity and neutral character.',
+      'Learn what vodka is made from, from winter grains and spring water to fermentation, column distillation, and filtration for premium vodka.',
     category: 'Distillation & Craft',
     readingTime: '7 min read',
     publishedLabel: 'Editorial Guide',
     excerpt:
-      'From winter grains and spring water to multi-stage rectification and charcoal polishing, discover how raw agricultural starch becomes one of the clearest spirits in modern mixology.',
+      'From winter grains and spring water to multi-stage rectification and charcoal polishing, discover what vodka is made from and how raw agricultural starch becomes a refined spirit.',
     heroImage: {
       src: BLOG_IMAGES.vodkaProduction,
       alt: 'Golden winter wheat stalks and grain kernels resting on dark slate beside a copper distillation still neck and a crystal tasting glass of clear vodka',
@@ -76,8 +77,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         'Raw agricultural grain, copper distillation surfaces, and crystal-clear spirit illustrate the three foundational pillars of classic vodka production.',
     },
     introduction: [
-      'Few spirits command as much quiet restraint on a bar shelf as vodka. At first glance, a crystal-clear glass of vodka appears deceptively simple—defined by transparency, clean aroma, and a crisp finish rather than oak colour or heavy botanical spice. Yet achieving genuine neutrality and balanced texture is one of the most technically demanding disciplines in modern distilling.',
-      'Unlike aged whiskies or botanical gins, vodka offers no barrel vanillin, peat smoke, or juniper aromatics to mask imperfections. Every decision made by a distiller—from selecting raw agricultural carbohydrates to managing fermentation temperatures, rectification plates, filtration media, and mineral water dilution—leaves a subtle imprint on mouthfeel and purity. Understanding what vodka is and how it is produced reveals why subtle craftsmanship separates an unremarkable spirit from an extraordinary pour.',
+      'Few spirits command as much quiet restraint on a bar shelf as premium vodka. At first glance, a crystal-clear glass of vodka appears deceptively simple—defined by transparency, clean aroma, and a crisp finish rather than oak colour or heavy botanical spice. Yet achieving genuine neutrality and balanced texture is one of the most technically demanding disciplines in modern distilling.',
+      'For readers exploring what vodka is made from—whether studying international distilling traditions or the growing appreciation for vodka in India—understanding raw ingredients is essential. Unlike aged whiskies or botanical gins, vodka offers no barrel vanillin, peat smoke, or juniper aromatics to mask imperfections. Every decision made by a distiller—from selecting raw agricultural carbohydrates to managing fermentation temperatures, rectification plates, filtration media, and mineral water dilution—leaves a subtle imprint on mouthfeel and purity.',
     ],
     sections: [
       {
@@ -191,15 +192,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'vodka-vs-gin-key-differences',
     urlPath: '/blog/vodka-vs-gin-key-differences',
-    title: 'Vodka vs Gin: Understanding the Key Differences.',
-    seoTitle: 'Vodka vs Gin: Key Differences Explained | VÉLOR Journal',
+    title: 'Difference Between Vodka and Gin: Key Facts Explained.',
+    seoTitle:
+      'Difference Between Vodka and Gin Explained | VÉLOR Premium Vodka',
     metaDescription:
-      'Compare vodka and gin across production methods, botanical aromatics, flavour profiles, classic cocktail pairings, and tasting approach.',
+      'Understand the key difference between vodka and gin across botanicals, production, taste profiles, and premium vodka vs gin hospitality trends in India.',
     category: 'Spirits Comparison',
     readingTime: '7 min read',
     publishedLabel: 'Editorial Guide',
     excerpt:
-      'Both spirits start from a remarkably similar neutral agricultural base, yet one pursues pristine clarity while the other celebrates juniper and botanical complexity.',
+      'Both spirits begin with a neutral agricultural base, yet the difference between vodka and gin lies in botanical infusion, distillation craft, and glass-side versatility.',
     heroImage: {
       src: BLOG_IMAGES.vodkaVsGin,
       alt: 'Cut crystal vodka tasting glass alongside a crystal coupe filled with juniper berries, dried orange peel, lemon peel, star anise, cardamom, and coriander botanicals on obsidian stone',
@@ -207,8 +209,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         'A visual contrast between vodka’s uncluttered crystal purity and gin’s aromatic spectrum of juniper berries, citrus peels, and warm spices.',
     },
     introduction: [
-      'Side by side in clear crystal glassware, vodka and gin appear indistinguishable. Both are unaged, colourless spirits (with rare barrel-rested exceptions in modern craft gin), and both occupy the core backbone of international cocktail menus. Surprisingly to many newcomers, most premium gins actually begin their life as neutral grain spirit—essentially high-proof vodka.',
-      'Yet the moment a bottle is uncorked or poured over ice, the two categories diverge dramatically. Understanding the distinctions between vodka and gin—how they are crafted, why their aromas differ, and how each interacts with mixers and glassware—equips both hosts and cocktail enthusiasts to make far more intentional pours.',
+      'Side by side in clear crystal glassware, vodka and gin appear indistinguishable. Both are unaged, colourless spirits (with rare barrel-rested exceptions in modern craft gin), and both anchor cocktail culture globally as well as the evolving landscape of craft gin and vodka in India. Surprisingly to many newcomers, most premium gins actually begin their life as neutral grain spirit—essentially high-proof vodka.',
+      'Yet the moment a bottle is uncorked or poured over ice, the two categories diverge dramatically. Understanding the difference between vodka and gin—how premium vodka and botanical gin are crafted, why their aromas differ, and how each interacts with mixers and glassware—equips both hosts and cocktail enthusiasts to make far more intentional pours.',
     ],
     sections: [
       {
@@ -322,15 +324,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'world-of-vodka-cocktails-classic-drinks-responsible-serving',
     urlPath: '/blog/world-of-vodka-cocktails-classic-drinks-responsible-serving',
-    title: 'The World of Vodka Cocktails: Classic Drinks and Responsible Serving.',
-    seoTitle: 'Classic Vodka Cocktails & Responsible Serving | VÉLOR Journal',
+    title: 'Popular Vodka Cocktails: Classic Drinks and Responsible Serving.',
+    seoTitle:
+      'Popular Vodka Cocktails & Responsible Serving | VÉLOR Premium Vodka',
     metaDescription:
-      'Discover timeless vodka cocktails—from the Vodka Martini and Moscow Mule to the Espresso Martini—alongside ice craft, glassware, and responsible serving standards.',
+      'Discover popular vodka cocktails—from the Vodka Martini and Moscow Mule to the Espresso Martini—alongside ice craft, glassware, and responsible serving standards.',
     category: 'Mixology & Hospitality',
     readingTime: '8 min read',
     publishedLabel: 'Editorial Guide',
     excerpt:
-      'Because fine vodka offers crisp structure without overpowering delicate ingredients, it remains the cornerstone of timeless cocktails built on balance, ice discipline, and thoughtful hospitality.',
+      'Because premium vodka offers crisp structure without overpowering delicate mixers, it anchors popular vodka cocktails built on balance, ice discipline, and thoughtful hospitality.',
     heroImage: {
       src: BLOG_IMAGES.vodkaCocktails,
       alt: 'Tall faceted clear crystal vodka bottle with champagne-gold bar-top cap beside a chilled stemmed coupe with lemon twist and a crystal highball glass over clear ice on a dark luxury bar',
@@ -338,8 +341,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         'Proper glassware, dense clear ice, and restrained citrus garnishes define modern vodka cocktail presentation.',
     },
     introduction: [
-      'A great cocktail is an exercise in proportion. When spirits, dilution, temperature, acidity, and sweetness align, the result feels effortless. Vodka’s enduring appeal in classic and contemporary mixology comes from its ability to lend crisp alcoholic structure and silky body while letting fresh citrus, delicate liqueurs, roasted coffee, or mineral mixers take centre stage.',
-      'Yet the simplicity of many famous vodka drinks means there is nowhere to hide sloppy technique. Warm glassware, cloudy freezer ice, stale juice, or imprecise pouring immediately dulls the serve. Exploring the classics alongside thoughtful bar discipline and responsible serving practices elevates home and lounge hospitality alike.',
+      'A great cocktail is an exercise in proportion. When spirits, dilution, temperature, acidity, and sweetness align, the result feels effortless. Across international lounges and modern hospitality for vodka in India, popular vodka cocktails owe their lasting appeal to premium vodka’s ability to lend crisp structure and silky body while letting fresh citrus, delicate liqueurs, roasted coffee, or mineral mixers take centre stage.',
+      'Yet the simplicity of many classic vodka drinks means there is nowhere to hide sloppy technique. Warm glassware, cloudy freezer ice, stale juice, or imprecise pouring immediately dulls the serve. Exploring popular vodka cocktails alongside thoughtful bar discipline and responsible serving practices elevates home and lounge hospitality alike.',
     ],
     sections: [
       {

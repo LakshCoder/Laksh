@@ -1,14 +1,32 @@
 import React, { useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BRAND_IMAGES, PRODUCT_ELEMENTS } from '../data/brandContent';
 import { ResilientImage } from './ResilientImage';
 
-export const ProductSection: React.FC = () => {
+interface ProductSectionProps {
+  standalonePage?: boolean;
+  onNavigateRoute?: (path: string) => void;
+}
+
+export const ProductSection: React.FC<ProductSectionProps> = ({
+  standalonePage = false,
+  onNavigateRoute,
+}) => {
   const [selectedId, setSelectedId] = useState<string>(PRODUCT_ELEMENTS[0].id);
 
   const activeElement =
     PRODUCT_ELEMENTS.find((item) => item.id === selectedId) ??
     PRODUCT_ELEMENTS[0];
+
+  const HeadingTag = standalonePage ? 'h1' : 'h2';
+
+  const handleBack = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!onNavigateRoute) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigateRoute('/');
+  };
 
   return (
     <section
@@ -17,24 +35,36 @@ export const ProductSection: React.FC = () => {
       className="scroll-mt-16 border-b border-[#383838]/60 bg-[#0d0d0d] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
+        {standalonePage && (
+          <a
+            href="/"
+            onClick={handleBack}
+            className="mb-8 inline-flex min-h-[44px] items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#A8A296] transition-colors hover:text-[#C5A46D]"
+          >
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Back to VÉLOR Showcase</span>
+          </a>
+        )}
+
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="mb-3 text-xs uppercase tracking-[0.22em] text-[#C5A46D]">
               Our Vodka · Conceptual Products
             </p>
-            <h2
+            <HeadingTag
               id="product-heading"
               className="font-serif text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[0.06em] text-[#E8E4DC] [text-wrap:balance]"
             >
               THE SIGNATURE COLLECTION: PREMIUM VODKA PACKAGING.
-            </h2>
+            </HeadingTag>
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#A8A296]">
-            A luxury vodka bottle concept built on classic spirits proportions—combining
-            a weighted faceted crystal vessel, champagne-gold bar-top closure,
-            matte-black label, and rigid presentation box.
+            A luxury vodka bottle study designed for modern hospitality and
+            vodka in India—combining a weighted faceted crystal vessel,
+            champagne-gold bar-top closure, matte-black label, and rigid
+            presentation box.
           </p>
         </div>
 

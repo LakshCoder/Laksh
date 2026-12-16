@@ -24,14 +24,38 @@ const SECTION_IDS = [
   'contact',
 ];
 
-const HOME_TITLE = 'VÉLOR | Premium Vodka & Luxury Vodka Brand Concept';
-const HOME_DESCRIPTION =
-  'Explore VÉLOR, a luxury vodka brand concept featuring faceted crystal bottle design, brand story, visual identity, and educational spirits articles.';
-
-const BLOG_INDEX_TITLE =
-  'VÉLOR Premium Vodka Blog | Craft, Comparisons & Cocktails';
-const BLOG_INDEX_DESCRIPTION =
-  'Read the VÉLOR Premium Vodka Blog covering what vodka is made of, vodka vs gin differences, classic vodka cocktails, and responsible serving guides.';
+const PAGE_SEO = {
+  home: {
+    title: 'VÉLOR | Premium Vodka Brand Concept & Vodka in India',
+    description:
+      'Explore VÉLOR, a fictional premium vodka brand concept and vodka in India visual identity showcase featuring faceted crystal bottle design, brand story, and spirits guides.',
+  },
+  about: {
+    title: 'About Us | VÉLOR Premium Vodka Brand Concept in India',
+    description:
+      'Learn about VÉLOR, a fictional premium vodka brand concept designed around dark-luxury minimalism, editorial stillness, and modern hospitality for vodka in India.',
+  },
+  brandStory: {
+    title: 'Brand Story | VÉLOR Luxury Vodka & Design Vision',
+    description:
+      'Discover the VÉLOR premium vodka brand story—an academic study in architectural crystal glass, material contrast, and visual restraint.',
+  },
+  products: {
+    title: 'Products | VÉLOR Premium Vodka Bottle & Packaging Study',
+    description:
+      'Inspect the VÉLOR Signature Collection premium vodka packaging study, including the faceted crystal vessel, champagne-gold closure, front label, and presentation box.',
+  },
+  contact: {
+    title: 'Contact VÉLOR | Premium Vodka in India Concept Enquiries',
+    description:
+      'Get in touch regarding the VÉLOR premium vodka in India brand concept, packaging presentation, and editorial design feedback.',
+  },
+  blogIndex: {
+    title: 'VÉLOR Premium Vodka Blog | Vodka in India, Craft & Cocktails',
+    description:
+      'Read the VÉLOR Premium Vodka Blog covering what vodka is made from, the difference between vodka and gin, popular vodka cocktails, and vodka culture in India.',
+  },
+} as const;
 
 function normalizePathname(rawPath: string): string {
   const clean = rawPath.replace(/\/+$/, '');
@@ -57,11 +81,21 @@ export default function App() {
     'privacy' | 'terms' | 'legal' | null
   >(null);
 
+  const isAboutPage = pathname === '/about';
+  const isBrandStoryPage = pathname === '/brand-story';
+  const isProductsPage = pathname === '/products';
+  const isContactPage = pathname === '/contact';
   const isBlogIndex = pathname === '/blog';
   const articleMatch = pathname.startsWith('/blog/')
     ? getArticleBySlug(pathname.replace('/blog/', ''))
     : undefined;
   const isBlogRoute = isBlogIndex || pathname.startsWith('/blog/');
+  const isHomeRoute =
+    !isAboutPage &&
+    !isBrandStoryPage &&
+    !isProductsPage &&
+    !isContactPage &&
+    !isBlogRoute;
 
   useEffect(() => {
     const handlePopState = () => {
@@ -77,42 +111,43 @@ export default function App() {
 
   // Update SEO metadata per active page route
   useEffect(() => {
+    let meta: { title: string; description: string } = PAGE_SEO.home;
+
     if (articleMatch) {
-      document.title = articleMatch.seoTitle;
-      setMetaContent('meta[name="description"]', articleMatch.metaDescription);
-      setMetaContent('meta[property="og:title"]', articleMatch.seoTitle);
-      setMetaContent(
-        'meta[property="og:description"]',
-        articleMatch.metaDescription,
-      );
-      setMetaContent('meta[name="twitter:title"]', articleMatch.seoTitle);
-      setMetaContent(
-        'meta[name="twitter:description"]',
-        articleMatch.metaDescription,
-      );
+      meta = {
+        title: articleMatch.seoTitle,
+        description: articleMatch.metaDescription,
+      };
     } else if (isBlogRoute) {
-      document.title = BLOG_INDEX_TITLE;
-      setMetaContent('meta[name="description"]', BLOG_INDEX_DESCRIPTION);
-      setMetaContent('meta[property="og:title"]', BLOG_INDEX_TITLE);
-      setMetaContent('meta[property="og:description"]', BLOG_INDEX_DESCRIPTION);
-      setMetaContent('meta[name="twitter:title"]', BLOG_INDEX_TITLE);
-      setMetaContent(
-        'meta[name="twitter:description"]',
-        BLOG_INDEX_DESCRIPTION,
-      );
-    } else {
-      document.title = HOME_TITLE;
-      setMetaContent('meta[name="description"]', HOME_DESCRIPTION);
-      setMetaContent('meta[property="og:title"]', HOME_TITLE);
-      setMetaContent('meta[property="og:description"]', HOME_DESCRIPTION);
-      setMetaContent('meta[name="twitter:title"]', HOME_TITLE);
-      setMetaContent('meta[name="twitter:description"]', HOME_DESCRIPTION);
+      meta = PAGE_SEO.blogIndex;
+    } else if (isAboutPage) {
+      meta = PAGE_SEO.about;
+    } else if (isBrandStoryPage) {
+      meta = PAGE_SEO.brandStory;
+    } else if (isProductsPage) {
+      meta = PAGE_SEO.products;
+    } else if (isContactPage) {
+      meta = PAGE_SEO.contact;
     }
-  }, [articleMatch, isBlogRoute]);
+
+    document.title = meta.title;
+    setMetaContent('meta[name="description"]', meta.description);
+    setMetaContent('meta[property="og:title"]', meta.title);
+    setMetaContent('meta[property="og:description"]', meta.description);
+    setMetaContent('meta[name="twitter:title"]', meta.title);
+    setMetaContent('meta[name="twitter:description"]', meta.description);
+  }, [
+    articleMatch,
+    isBlogRoute,
+    isAboutPage,
+    isBrandStoryPage,
+    isProductsPage,
+    isContactPage,
+  ]);
 
   // Scroll to target section on homepage or top on route change
   useEffect(() => {
-    if (pendingHash && !isBlogRoute) {
+    if (pendingHash && isHomeRoute) {
       const target = document.getElementById(pendingHash);
       if (target) {
         window.requestAnimationFrame(() => {
@@ -123,14 +158,14 @@ export default function App() {
       return;
     }
 
-    if (isBlogRoute || !pendingHash) {
+    if (!isHomeRoute || !pendingHash) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-  }, [pathname, isBlogRoute, pendingHash]);
+  }, [pathname, isHomeRoute, pendingHash]);
 
   // IntersectionObserver for homepage sections
   useEffect(() => {
-    if (isBlogRoute) return;
+    if (!isHomeRoute) return;
 
     const observers: IntersectionObserver[] = [];
 
@@ -159,7 +194,7 @@ export default function App() {
     return () => {
       observers.forEach((observer) => observer.disconnect());
     };
-  }, [isBlogRoute]);
+  }, [isHomeRoute]);
 
   const handleNavigateRoute = useCallback(
     (target: string) => {
@@ -192,7 +227,15 @@ export default function App() {
     [pathname],
   );
 
-  const activeNavId = isBlogRoute ? 'blog' : activeSection;
+  const activeNavId = isBlogRoute
+    ? 'blog'
+    : isAboutPage || isBrandStoryPage
+      ? 'our-story'
+      : isProductsPage
+        ? 'our-vodka'
+        : isContactPage
+          ? 'contact'
+          : activeSection;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -217,6 +260,26 @@ export default function App() {
             />
           ) : isBlogRoute ? (
             <BlogIndexPage onNavigateRoute={handleNavigateRoute} />
+          ) : isAboutPage ? (
+            <PhilosophySection
+              standaloneMode="about"
+              onNavigateRoute={handleNavigateRoute}
+            />
+          ) : isBrandStoryPage ? (
+            <PhilosophySection
+              standaloneMode="brand-story"
+              onNavigateRoute={handleNavigateRoute}
+            />
+          ) : isProductsPage ? (
+            <ProductSection
+              standalonePage
+              onNavigateRoute={handleNavigateRoute}
+            />
+          ) : isContactPage ? (
+            <ContactSection
+              standalonePage
+              onNavigateRoute={handleNavigateRoute}
+            />
           ) : (
             <>
               <HeroSection

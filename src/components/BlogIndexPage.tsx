@@ -54,16 +54,16 @@ export const BlogIndexPage: React.FC<BlogIndexPageProps> = ({
               <p className="text-xs uppercase tracking-[0.22em] text-[#C5A46D]">
                 The VÉLOR Journal · Editorial Archive
               </p>
-              <h1 className="font-serif text-[clamp(2.5rem,4.5vw,4rem)] font-medium leading-[1.04] tracking-[0.06em] text-[#E8E4DC] [text-wrap:balance]">
-                PERSPECTIVES ON PURITY &amp; POURING.
+              <h1 className="font-serif text-[clamp(2.25rem,4.1vw,3.6rem)] font-medium leading-[1.06] tracking-[0.05em] text-[#E8E4DC] [text-wrap:balance]">
+                VÉLOR PREMIUM VODKA BLOG: SPIRITS CRAFT &amp; VODKA IN INDIA.
               </h1>
             </div>
 
             <div className="space-y-3 lg:col-span-5">
               <p className="text-[15px] leading-relaxed text-[#E8E4DC]/85">
-                In-depth educational articles exploring raw vodka ingredients,
-                distillation distinctions, classic cocktail craftsmanship, and
-                responsible hospitality standards.
+                In-depth educational articles exploring what vodka is made from,
+                the difference between vodka and gin, popular vodka cocktails,
+                and evolving perspectives on vodka in India.
               </p>
               <p className="text-xs text-[#A8A296]">
                 Adults of legal drinking age only · Educational spirits series

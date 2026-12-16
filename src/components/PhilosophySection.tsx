@@ -1,9 +1,47 @@
 import React from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BRAND_IMAGES, PHILOSOPHY_PILLARS } from '../data/brandContent';
 import { ResilientImage } from './ResilientImage';
 
-export const PhilosophySection: React.FC = () => {
+interface PhilosophySectionProps {
+  standaloneMode?: 'about' | 'brand-story';
+  onNavigateRoute?: (path: string) => void;
+}
+
+export const PhilosophySection: React.FC<PhilosophySectionProps> = ({
+  standaloneMode,
+  onNavigateRoute,
+}) => {
+  const isStandalone = Boolean(standaloneMode);
+  const HeadingTag = isStandalone ? 'h1' : 'h2';
+
+  const eyebrow =
+    standaloneMode === 'about'
+      ? 'About Us · VÉLOR Concept'
+      : standaloneMode === 'brand-story'
+        ? 'Brand Story · Design Origin'
+        : 'About Us · Brand Story';
+
+  const headingText =
+    standaloneMode === 'about'
+      ? 'ABOUT VÉLOR: A PREMIUM VODKA CONCEPT FOR INDIA.'
+      : standaloneMode === 'brand-story'
+        ? 'BEYOND THE ORDINARY: THE VÉLOR PREMIUM VODKA BRAND STORY.'
+        : 'BEYOND THE ORDINARY: OUR PREMIUM VODKA STORY.';
+
+  const leadText =
+    standaloneMode === 'about'
+      ? 'VÉLOR is an academic luxury vodka brand concept examining how architectural packaging, dark-luxury minimalism, and clear spirits storytelling resonate with contemporary hospitality and vodka in India.'
+      : 'VÉLOR is a luxury vodka brand concept created as an academic design study in editorial stillness, disciplined geometry, and modern hospitality—presenting an imagined spirits identity without fabricated heritage or commercial claims.';
+
+  const handleBack = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!onNavigateRoute) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigateRoute('/');
+  };
+
   return (
     <section
       id="our-story"
@@ -11,26 +49,34 @@ export const PhilosophySection: React.FC = () => {
       className="scroll-mt-16 border-b border-[#383838]/60 bg-[#090909] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
+        {isStandalone && (
+          <a
+            href="/"
+            onClick={handleBack}
+            className="mb-8 inline-flex min-h-[44px] items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#A8A296] transition-colors hover:text-[#C5A46D]"
+          >
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Back to VÉLOR Showcase</span>
+          </a>
+        )}
+
         {/* Header Row */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="mb-3 text-xs uppercase tracking-[0.22em] text-[#C5A46D]">
-              About Us · Brand Story
+              {eyebrow}
             </p>
-            <h2
+            <HeadingTag
               id="philosophy-heading"
               className="font-serif text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[0.06em] text-[#E8E4DC] [text-wrap:balance]"
             >
-              BEYOND THE ORDINARY: OUR PREMIUM VODKA STORY.
-            </h2>
+              {headingText}
+            </HeadingTag>
           </div>
 
           <div className="lg:col-span-5">
             <p className="text-[15px] leading-relaxed text-[#E8E4DC]/80">
-              VÉLOR is a luxury vodka brand concept created as an academic
-              design study in editorial stillness, disciplined geometry, and
-              modern hospitality—presenting an imagined spirits identity without
-              fabricated heritage or commercial claims.
+              {leadText}
             </p>
           </div>
         </div>
@@ -60,7 +106,7 @@ export const PhilosophySection: React.FC = () => {
               />
               <p className="absolute bottom-4 left-5 right-5 text-xs tracking-[0.12em] text-[#E8E4DC]/85">
                 Concept Study — Intended for adult design &amp; hospitality
-                audiences (25–40) · No historical origin fabricated.
+                audiences in India (25–40) · No historical origin fabricated.
               </p>
             </div>
           </motion.div>
