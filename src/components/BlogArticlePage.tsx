@@ -90,7 +90,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
             <a
               href="/blog"
               onClick={(e) => handleLink(e, '/blog')}
-              className="inline-flex min-h-[40px] items-center gap-2 text-[#C5A46D] transition-colors hover:text-[#E8E4DC]"
+              className="inline-flex min-h-[44px] items-center gap-2 text-[#C5A46D] transition-colors hover:text-[#E8E4DC]"
             >
               <ArrowLeft size={14} aria-hidden="true" />
               <span>All Articles</span>
@@ -99,7 +99,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
             <a
               href="/"
               onClick={(e) => handleLink(e, '/')}
-              className="transition-colors hover:text-[#E8E4DC]"
+              className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#E8E4DC]"
             >
               VÉLOR Home
             </a>
@@ -310,7 +310,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
                     <a
                       href={item.href}
                       onClick={(e) => handleLink(e, item.href)}
-                      className="inline-flex items-center gap-2 font-serif text-lg font-medium text-[#E8E4DC] transition-colors hover:text-[#C5A46D]"
+                      className="inline-flex min-h-[44px] items-center gap-2 font-serif text-lg font-medium text-[#E8E4DC] transition-colors hover:text-[#C5A46D]"
                     >
                       <span>{item.anchorText}</span>
                       <ArrowRight size={14} aria-hidden="true" />
@@ -324,7 +324,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
             </nav>
 
             {/* VÉLOR Exploration CTA */}
-            <section className="border border-[#C5A46D]/45 bg-[#121212] p-7 sm:p-9">
+            <section className="border border-[#C5A46D]/45 bg-[#121212] p-5 sm:p-9">
               <p className="text-xs uppercase tracking-[0.2em] text-[#C5A46D]">
                 {article.cta.eyebrow}
               </p>
@@ -338,15 +338,15 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
                 <a
                   href={article.cta.primaryTarget}
                   onClick={(e) => handleLink(e, article.cta.primaryTarget)}
-                  className="inline-flex min-h-[44px] items-center gap-2 border border-[#C5A46D] bg-[#C5A46D] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#090909] whitespace-nowrap transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#C5A46D] bg-[#C5A46D] px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[#090909] transition-opacity hover:opacity-90 sm:w-auto sm:px-6 sm:tracking-[0.16em] sm:whitespace-nowrap"
                 >
                   <span>{article.cta.primaryLabel}</span>
-                  <ArrowRight size={14} aria-hidden="true" />
+                  <ArrowRight size={14} aria-hidden="true" className="shrink-0" />
                 </a>
                 <a
                   href={article.cta.secondaryTarget}
                   onClick={(e) => handleLink(e, article.cta.secondaryTarget)}
-                  className="inline-flex min-h-[44px] items-center gap-2 border border-[#383838] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#E8E4DC] whitespace-nowrap transition-colors hover:border-[#C5A46D] hover:text-[#C5A46D]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#383838] px-5 py-3 text-center text-xs font-medium uppercase tracking-[0.14em] text-[#E8E4DC] transition-colors hover:border-[#C5A46D] hover:text-[#C5A46D] sm:w-auto sm:px-6 sm:tracking-[0.16em] sm:whitespace-nowrap"
                 >
                   <span>{article.cta.secondaryLabel}</span>
                 </a>
@@ -377,7 +377,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
             <a
               href="/blog"
               onClick={(e) => handleLink(e, '/blog')}
-              className="text-xs uppercase tracking-[0.18em] text-[#C5A46D] transition-colors hover:text-[#E8E4DC]"
+              className="inline-flex min-h-[44px] items-center text-xs uppercase tracking-[0.18em] text-[#C5A46D] transition-colors hover:text-[#E8E4DC]"
             >
               Browse All VÉLOR Vodka Articles &rarr;
             </a>

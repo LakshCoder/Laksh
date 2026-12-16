@@ -60,11 +60,11 @@ export const IdentitySection: React.FC = () => {
                 01. Wordmark &amp; V Monogram
               </span>
 
-              <div className="flex items-center gap-1 border border-[#383838] p-0.5">
+              <div className="flex flex-wrap items-center gap-1 border border-[#383838] p-0.5">
                 <button
                   type="button"
                   onClick={() => setLockupMode('obsidian')}
-                  className={`px-2.5 py-1 text-[11px] uppercase tracking-[0.14em] whitespace-nowrap transition-colors ${
+                  className={`min-h-[44px] px-3 py-2 text-xs uppercase tracking-[0.14em] whitespace-nowrap transition-colors sm:min-h-0 sm:px-2.5 sm:py-1 sm:text-[11px] ${
                     lockupMode === 'obsidian'
                       ? 'bg-[#C5A46D] text-[#090909] font-medium'
                       : 'text-[#A8A296] hover:text-[#E8E4DC]'
@@ -75,7 +75,7 @@ export const IdentitySection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setLockupMode('gold-plate')}
-                  className={`px-2.5 py-1 text-[11px] uppercase tracking-[0.14em] whitespace-nowrap transition-colors ${
+                  className={`min-h-[44px] px-3 py-2 text-xs uppercase tracking-[0.14em] whitespace-nowrap transition-colors sm:min-h-0 sm:px-2.5 sm:py-1 sm:text-[11px] ${
                     lockupMode === 'gold-plate'
                       ? 'bg-[#C5A46D] text-[#090909] font-medium'
                       : 'text-[#A8A296] hover:text-[#E8E4DC]'
@@ -105,7 +105,7 @@ export const IdentitySection: React.FC = () => {
                 VÉLOR
               </span>
               <span
-                className={`text-[11px] uppercase tracking-[0.26em] ${
+                className={`text-xs uppercase tracking-[0.22em] sm:text-[11px] sm:tracking-[0.26em] ${
                   lockupMode === 'obsidian'
                     ? 'text-[#E8E4DC]/80'
                     : 'text-[#383838]'
@@ -132,7 +132,7 @@ export const IdentitySection: React.FC = () => {
 
             <div className="my-6 grid grid-cols-1 gap-8 sm:grid-cols-2">
               <div className="space-y-3 border-b border-[#383838]/50 pb-6 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-6">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#C5A46D]">
+                <p className="text-xs uppercase tracking-[0.2em] text-[#C5A46D] sm:text-[11px]">
                   Display Serif · Cormorant Garamond
                 </p>
                 <p className="font-serif text-4xl leading-none tracking-[0.06em] text-[#E8E4DC]">
@@ -148,7 +148,7 @@ export const IdentitySection: React.FC = () => {
               </div>
 
               <div className="space-y-3">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#C5A46D]">
+                <p className="text-xs uppercase tracking-[0.2em] text-[#C5A46D] sm:text-[11px]">
                   Body &amp; UI Sans · Manrope
                 </p>
                 <p className="font-sans text-3xl font-medium leading-none tracking-tight text-[#E8E4DC]">
@@ -206,7 +206,7 @@ export const IdentitySection: React.FC = () => {
                         {swatch.hex}
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1 text-[11px] uppercase tracking-wider ${
+                        className={`inline-flex items-center gap-1 text-xs uppercase tracking-wider sm:text-[11px] ${
                           swatch.textDark ? 'text-[#090909]' : 'text-[#E8E4DC]'
                         }`}
                       >
@@ -232,7 +232,7 @@ export const IdentitySection: React.FC = () => {
                       <p className="font-serif text-lg font-medium text-[#E8E4DC]">
                         {swatch.name}
                       </p>
-                      <p className="text-[11px] uppercase tracking-[0.16em] text-[#C5A46D]">
+                      <p className="text-xs uppercase tracking-[0.16em] text-[#C5A46D] sm:text-[11px]">
                         {swatch.role}
                       </p>
                     </div>

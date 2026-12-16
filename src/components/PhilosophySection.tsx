@@ -128,7 +128,7 @@ export const PhilosophySection: React.FC<PhilosophySectionProps> = ({
         </div>
 
         {isStandalone && onNavigateRoute && (
-          <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-[#383838]/60 pt-6 text-xs uppercase tracking-[0.16em]">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#383838]/60 pt-6 text-xs uppercase tracking-[0.16em]">
             <a
               href="/products"
               onClick={(e) => {
@@ -136,7 +136,7 @@ export const PhilosophySection: React.FC<PhilosophySectionProps> = ({
                 e.preventDefault();
                 onNavigateRoute('/products');
               }}
-              className="text-[#C5A46D] transition-colors hover:text-[#E8E4DC]"
+              className="inline-flex min-h-[44px] items-center text-[#C5A46D] transition-colors hover:text-[#E8E4DC]"
             >
               Inspect Signature Collection Packaging &rarr;
             </a>
@@ -147,7 +147,7 @@ export const PhilosophySection: React.FC<PhilosophySectionProps> = ({
                 e.preventDefault();
                 onNavigateRoute('/blog');
               }}
-              className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+              className="inline-flex min-h-[44px] items-center text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
             >
               Read VÉLOR Premium Vodka Articles &rarr;
             </a>

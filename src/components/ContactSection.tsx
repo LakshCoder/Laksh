@@ -280,7 +280,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'error-name' : undefined}
                       placeholder="Your full name"
-                      className={`min-h-[44px] w-full border bg-[#090909] px-4 py-2.5 text-sm text-[#E8E4DC] placeholder:text-[#A8A296]/50 transition-colors ${
+                      className={`min-h-[44px] w-full border bg-[#090909] px-4 py-2.5 text-base sm:text-sm text-[#E8E4DC] placeholder:text-[#A8A296]/50 transition-colors ${
                         errors.name
                           ? 'border-[#e07a6b]'
                           : 'border-[#383838] focus:border-[#C5A46D]'
@@ -319,7 +319,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         errors.email ? 'error-email' : undefined
                       }
                       placeholder="name@example.com"
-                      className={`min-h-[44px] w-full border bg-[#090909] px-4 py-2.5 text-sm text-[#E8E4DC] placeholder:text-[#A8A296]/50 transition-colors ${
+                      className={`min-h-[44px] w-full border bg-[#090909] px-4 py-2.5 text-base sm:text-sm text-[#E8E4DC] placeholder:text-[#A8A296]/50 transition-colors ${
                         errors.email
                           ? 'border-[#e07a6b]'
                           : 'border-[#383838] focus:border-[#C5A46D]'
@@ -358,7 +358,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       errors.subject ? 'error-subject' : undefined
                     }
                     placeholder="Brand identity feedback or academic review"
-                    className={`min-h-[44px] w-full border bg-[#090909] px-4 py-2.5 text-sm text-[#E8E4DC] placeholder:text-[#A8A296]/50 transition-colors ${
+                    className={`min-h-[44px] w-full border bg-[#090909] px-4 py-2.5 text-base sm:text-sm text-[#E8E4DC] placeholder:text-[#A8A296]/50 transition-colors ${
                       errors.subject
                         ? 'border-[#e07a6b]'
                         : 'border-[#383838] focus:border-[#C5A46D]'
@@ -396,7 +396,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       errors.message ? 'error-message' : undefined
                     }
                     placeholder="Write your enquiry regarding the VÉLOR visual concept..."
-                    className={`w-full resize-y border bg-[#090909] px-4 py-3 text-sm text-[#E8E4DC] placeholder:text-[#A8A296]/50 transition-colors ${
+                    className={`w-full resize-y border bg-[#090909] px-4 py-3 text-base sm:text-sm text-[#E8E4DC] placeholder:text-[#A8A296]/50 transition-colors ${
                       errors.message
                         ? 'border-[#e07a6b]'
                         : 'border-[#383838] focus:border-[#C5A46D]'

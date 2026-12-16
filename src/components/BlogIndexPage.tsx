@@ -84,7 +84,7 @@ export const BlogIndexPage: React.FC<BlogIndexPageProps> = ({
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`min-h-[40px] border px-4 py-2 text-xs uppercase tracking-[0.15em] whitespace-nowrap transition-colors duration-200 ${
+                  className={`min-h-[44px] border px-4 py-2 text-xs uppercase tracking-[0.15em] whitespace-nowrap transition-colors duration-200 ${
                     isActive
                       ? 'border-[#C5A46D] bg-[#C5A46D] font-medium text-[#090909]'
                       : 'border-[#383838] bg-[#121212] text-[#E8E4DC]/80 hover:border-[#C5A46D]/60 hover:text-[#E8E4DC]'

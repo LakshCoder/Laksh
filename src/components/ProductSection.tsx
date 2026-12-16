@@ -118,7 +118,7 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
                         aria-controls={`panel-${item.id}`}
                         id={`tab-${item.id}`}
                         onClick={() => setSelectedId(item.id)}
-                        className={`min-h-[44px] border px-2.5 py-2 text-left text-[11px] uppercase tracking-[0.1em] whitespace-nowrap truncate transition-colors duration-200 sm:px-3 sm:text-xs sm:tracking-[0.14em] ${
+                        className={`min-h-[44px] border px-3 py-2 text-left text-xs uppercase leading-snug tracking-[0.08em] transition-colors duration-200 sm:tracking-[0.14em] sm:whitespace-nowrap ${
                           isSelected
                             ? 'border-[#C5A46D] bg-[#C5A46D]/12 text-[#C5A46D]'
                             : 'border-[#383838] bg-transparent text-[#E8E4DC]/75 hover:border-[#C5A46D]/50 hover:text-[#E8E4DC]'
@@ -174,7 +174,7 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
         </div>
 
         {standalonePage && onNavigateRoute && (
-          <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-[#383838]/60 pt-6 text-xs uppercase tracking-[0.16em]">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#383838]/60 pt-6 text-xs uppercase tracking-[0.16em]">
             <a
               href="/blog/what-is-vodka"
               onClick={(e) => {
@@ -182,7 +182,7 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
                 e.preventDefault();
                 onNavigateRoute('/blog/what-is-vodka');
               }}
-              className="text-[#C5A46D] transition-colors hover:text-[#E8E4DC]"
+              className="inline-flex min-h-[44px] items-center text-[#C5A46D] transition-colors hover:text-[#E8E4DC]"
             >
               Read What Is Vodka Made From &rarr;
             </a>
@@ -193,7 +193,7 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
                 e.preventDefault();
                 onNavigateRoute('/contact');
               }}
-              className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+              className="inline-flex min-h-[44px] items-center text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
             >
               Contact VÉLOR About This Concept &rarr;
             </a>

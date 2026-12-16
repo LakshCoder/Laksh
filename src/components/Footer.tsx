@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({
             <a
               href="/"
               onClick={(e) => handleLink(e, '/')}
-              className="inline-block font-serif text-2xl font-medium tracking-[0.22em] text-[#C5A46D]"
+              className="inline-flex min-h-[44px] items-center font-serif text-2xl font-medium tracking-[0.22em] text-[#C5A46D] md:min-h-0"
             >
               VÉLOR
             </a>
@@ -47,12 +47,12 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="text-xs uppercase tracking-[0.18em] text-[#C5A46D]">
               Navigation
             </p>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs md:gap-y-2.5">
               <li>
                 <a
                   href="/"
                   onClick={(e) => handleLink(e, '/')}
-                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D] md:min-h-0 md:min-w-0"
                 >
                   Home
                 </a>
@@ -61,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/about-us"
                   onClick={(e) => handleLink(e, '/about-us')}
-                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D] md:min-h-0 md:min-w-0"
                 >
                   About Us
                 </a>
@@ -70,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/brand-story"
                   onClick={(e) => handleLink(e, '/brand-story')}
-                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D] md:min-h-0 md:min-w-0"
                 >
                   Brand Story
                 </a>
@@ -79,7 +79,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/products"
                   onClick={(e) => handleLink(e, '/products')}
-                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D] md:min-h-0 md:min-w-0"
                 >
                   Products
                 </a>
@@ -88,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/blog"
                   onClick={(e) => handleLink(e, '/blog')}
-                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D] md:min-h-0 md:min-w-0"
                 >
                   Blog
                 </a>
@@ -97,7 +97,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/contact"
                   onClick={(e) => handleLink(e, '/contact')}
-                  className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D] md:min-h-0 md:min-w-0"
                 >
                   Contact
                 </a>
@@ -107,7 +107,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <a
                     href={item.href}
                     onClick={(e) => handleLink(e, item.href)}
-                    className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D] md:min-h-0 md:min-w-0"
                   >
                     {item.label}
                   </a>
@@ -121,13 +121,13 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="text-xs uppercase tracking-[0.18em] text-[#C5A46D]">
               Journal Articles
             </p>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-1 text-xs md:space-y-2.5">
               {BLOG_SUMMARIES.map((article) => (
                 <li key={article.slug}>
                   <a
                     href={article.urlPath}
                     onClick={(e) => handleLink(e, article.urlPath)}
-                    className="block leading-relaxed text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                    className="flex min-h-[44px] items-center leading-relaxed text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D] md:block md:min-h-0"
                   >
                     {article.title}
                   </a>
@@ -141,12 +141,12 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="text-xs uppercase tracking-[0.18em] text-[#C5A46D]">
               Legal &amp; Notices
             </p>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-1 text-xs md:space-y-2.5">
               <li>
                 <button
                   type="button"
                   onClick={() => onOpenLegal('privacy')}
-                  className="text-left text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                  className="inline-flex min-h-[44px] items-center text-left text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D] md:min-h-0"
                 >
                   Privacy Policy
                 </button>
@@ -155,7 +155,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegal('terms')}
-                  className="text-left text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                  className="inline-flex min-h-[44px] items-center text-left text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D] md:min-h-0"
                 >
                   Terms and Conditions
                 </button>
@@ -164,7 +164,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegal('legal')}
-                  className="text-left text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+                  className="inline-flex min-h-[44px] items-center text-left text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D] md:min-h-0"
                 >
                   Legal Notice
                 </button>

@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className="font-serif text-2xl font-medium tracking-[0.22em] text-[#C5A46D] whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-85"
+          className="inline-flex min-h-[44px] items-center font-serif text-2xl font-medium tracking-[0.22em] text-[#C5A46D] whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-85"
         >
           VÉLOR
         </a>
