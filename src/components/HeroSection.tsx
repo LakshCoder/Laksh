@@ -54,7 +54,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExplore }) => {
 
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <a
-              href="#our-story"
+              href="/#our-story"
               onClick={(e) => {
                 e.preventDefault();
                 onExplore();
@@ -76,7 +76,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExplore }) => {
           <div className="relative h-full min-h-[340px] overflow-hidden border border-[#383838] bg-[#121212] sm:min-h-[440px] lg:min-h-[540px]">
             <ResilientImage
               src={BRAND_IMAGES.hero}
-              alt="Tall faceted clear crystal-glass VÉLOR vodka bottle with champagne-gold spirits cap and black-and-gold front label on a dark stone bar counter beside a crystal rocks glass and ice block"
+              alt="Tall faceted clear crystal-glass VÉLOR premium vodka bottle with brushed champagne-gold spirits cap and black-and-gold front label on a dark stone bar counter beside an empty crystal rocks glass and carved ice block"
               loading="eager"
               fallbackTitle="VÉLOR Bottle Concept"
               className="h-full w-full object-cover object-center lg:h-full"

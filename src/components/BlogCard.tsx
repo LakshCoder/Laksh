@@ -30,6 +30,7 @@ export const BlogCard: React.FC<BlogCardProps> = ({
         <a
           href={article.urlPath}
           onClick={handleOpen}
+          aria-label={`View article: ${article.title}`}
           className="block overflow-hidden border-b border-[#383838]/80 bg-[#090909]"
         >
           <div className="aspect-video w-full overflow-hidden">
@@ -71,7 +72,7 @@ export const BlogCard: React.FC<BlogCardProps> = ({
         <a
           href={article.urlPath}
           onClick={handleOpen}
-          aria-label={`Read more: ${article.title}`}
+          aria-label={`Read more about ${article.title}`}
           className="inline-flex min-h-[44px] items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#C5A46D] whitespace-nowrap transition-colors duration-200 hover:text-[#E8E4DC]"
         >
           <span>Read More</span>

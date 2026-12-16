@@ -95,7 +95,7 @@ export const PhilosophySection: React.FC<PhilosophySectionProps> = ({
             <div className="relative h-full min-h-[300px] overflow-hidden border border-[#383838] bg-[#121212]">
               <ResilientImage
                 src={BRAND_IMAGES.lounge}
-                alt="VÉLOR faceted crystal vodka bottle displayed on a dark stone counter in an architectural lounge back-bar with warm champagne lighting"
+                alt="Tall faceted clear crystal-glass VÉLOR vodka bottle with gold cap and matte-black label centred on a dark stone lounge counter in front of backlit bar shelving and crystal cocktail glasses"
                 loading="lazy"
                 fallbackTitle="VÉLOR Back-Bar Context"
                 className="h-full w-full object-cover object-center"
@@ -131,6 +131,33 @@ export const PhilosophySection: React.FC<PhilosophySectionProps> = ({
             ))}
           </div>
         </div>
+
+        {isStandalone && onNavigateRoute && (
+          <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-[#383838]/60 pt-6 text-xs uppercase tracking-[0.16em]">
+            <a
+              href="/products"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                onNavigateRoute('/products');
+              }}
+              className="text-[#C5A46D] transition-colors hover:text-[#E8E4DC]"
+            >
+              Inspect Signature Collection Packaging &rarr;
+            </a>
+            <a
+              href="/blog"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                onNavigateRoute('/blog');
+              }}
+              className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+            >
+              Read VÉLOR Premium Vodka Articles &rarr;
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

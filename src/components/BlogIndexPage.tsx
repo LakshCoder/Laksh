@@ -133,14 +133,21 @@ export const BlogIndexPage: React.FC<BlogIndexPageProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-4 lg:col-span-4 lg:justify-end">
+            <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
               <a
-                href="/#our-vodka"
-                onClick={(e) => handleLink(e, '/#our-vodka')}
+                href="/products"
+                onClick={(e) => handleLink(e, '/products')}
                 className="inline-flex min-h-[44px] items-center gap-2 border border-[#C5A46D] bg-[#C5A46D] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#090909] whitespace-nowrap transition-opacity hover:opacity-90"
               >
-                <span>Explore VÉLOR</span>
+                <span>Explore VÉLOR Products</span>
                 <ArrowRight size={14} aria-hidden="true" />
+              </a>
+              <a
+                href="/brand-story"
+                onClick={(e) => handleLink(e, '/brand-story')}
+                className="inline-flex min-h-[44px] items-center border border-[#383838] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#E8E4DC] whitespace-nowrap transition-colors hover:border-[#C5A46D] hover:text-[#C5A46D]"
+              >
+                <span>Read Brand Story</span>
               </a>
             </div>
           </div>

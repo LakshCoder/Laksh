@@ -41,6 +41,8 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
       src={src}
       alt={alt}
       loading={loading}
+      decoding={loading === 'eager' ? 'sync' : 'async'}
+      fetchPriority={loading === 'eager' ? 'high' : 'auto'}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

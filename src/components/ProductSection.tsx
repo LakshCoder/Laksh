@@ -80,7 +80,7 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
             <div className="relative h-full min-h-[340px] overflow-hidden border border-[#383838] bg-[#121212]">
               <ResilientImage
                 src={BRAND_IMAGES.collection}
-                alt="VÉLOR faceted crystal-glass vodka bottle with gold cap and black-and-gold label beside its open matte-black presentation box and rocks glass"
+                alt="VÉLOR Signature Collection premium vodka bottle in faceted clear crystal glass with brushed champagne-gold spirits cap and black-and-gold V monogram label beside an open matte-black presentation box and a crystal rocks glass holding an ice sphere"
                 loading="lazy"
                 fallbackTitle="The Signature Collection"
                 className="h-full w-full object-cover object-center"
@@ -177,6 +177,33 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
             </div>
           </div>
         </div>
+
+        {standalonePage && onNavigateRoute && (
+          <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-[#383838]/60 pt-6 text-xs uppercase tracking-[0.16em]">
+            <a
+              href="/blog/what-is-vodka"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                onNavigateRoute('/blog/what-is-vodka');
+              }}
+              className="text-[#C5A46D] transition-colors hover:text-[#E8E4DC]"
+            >
+              Read What Is Vodka Made From &rarr;
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                onNavigateRoute('/contact');
+              }}
+              className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
+            >
+              Contact VÉLOR About This Concept &rarr;
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

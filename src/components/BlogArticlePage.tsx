@@ -235,6 +235,33 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
               ))}
             </section>
 
+            {/* Contextual Internal Links */}
+            <nav
+              aria-label="Related articles and VÉLOR pages"
+              className="border border-[#383838] bg-[#121212] p-6 sm:p-8"
+            >
+              <p className="text-xs uppercase tracking-[0.2em] text-[#C5A46D]">
+                Further Reading &amp; Brand Exploration
+              </p>
+              <ul className="mt-4 divide-y divide-[#383838]/60">
+                {article.internalLinks.map((item) => (
+                  <li key={item.href} className="py-3.5 first:pt-1 last:pb-1">
+                    <a
+                      href={item.href}
+                      onClick={(e) => handleLink(e, item.href)}
+                      className="inline-flex items-center gap-2 font-serif text-lg font-medium text-[#E8E4DC] transition-colors hover:text-[#C5A46D]"
+                    >
+                      <span>{item.anchorText}</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </a>
+                    <p className="mt-1 text-xs leading-relaxed text-[#A8A296]">
+                      {item.summary}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
             {/* VÉLOR Exploration CTA */}
             <section className="border border-[#C5A46D]/45 bg-[#121212] p-7 sm:p-9">
               <p className="text-xs uppercase tracking-[0.2em] text-[#C5A46D]">
@@ -291,7 +318,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({
               onClick={(e) => handleLink(e, '/blog')}
               className="text-xs uppercase tracking-[0.18em] text-[#C5A46D] transition-colors hover:text-[#E8E4DC]"
             >
-              View All Articles &rarr;
+              Browse All VÉLOR Vodka Articles &rarr;
             </a>
           </div>
 

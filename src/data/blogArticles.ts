@@ -48,6 +48,11 @@ export interface BlogArticle {
     secondaryLabel: string;
     secondaryTarget: string;
   };
+  internalLinks: {
+    anchorText: string;
+    href: string;
+    summary: string;
+  }[];
 }
 
 export const BLOG_IMAGES = {
@@ -72,7 +77,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'From winter grains and spring water to multi-stage rectification and charcoal polishing, discover what vodka is made from and how raw agricultural starch becomes a refined spirit.',
     heroImage: {
       src: BLOG_IMAGES.vodkaProduction,
-      alt: 'Golden winter wheat stalks and grain kernels resting on dark slate beside a copper distillation still neck and a crystal tasting glass of clear vodka',
+      alt: 'Golden winter wheat stalks and grain kernels resting on dark slate beside a hammered copper pot still neck and a cut crystal glass of clear premium vodka spirit',
       caption:
         'Raw agricultural grain, copper distillation surfaces, and crystal-clear spirit illustrate the three foundational pillars of classic vodka production.',
     },
@@ -183,11 +188,31 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       heading: 'Discover the Visual Craft Behind VÉLOR.',
       description:
         'Explore our fictional dark-luxury vodka concept, inspect the faceted crystal bottle study, and review the complete visual identity system.',
-      primaryLabel: 'Explore the VÉLOR Brand',
-      primaryTarget: '/#our-vodka',
-      secondaryLabel: 'View Brand Identity',
-      secondaryTarget: '/#our-identity',
+      primaryLabel: 'Explore VÉLOR Signature Products',
+      primaryTarget: '/products',
+      secondaryLabel: 'Read the VÉLOR Brand Story',
+      secondaryTarget: '/brand-story',
     },
+    internalLinks: [
+      {
+        anchorText: 'Explore the Difference Between Vodka and Gin',
+        href: '/blog/vodka-vs-gin',
+        summary:
+          'See how neutral grain spirit transforms when re-distilled with juniper berries and citrus botanicals.',
+      },
+      {
+        anchorText: 'Discover Popular Vodka Cocktails and Responsible Serving',
+        href: '/blog/vodka-cocktails',
+        summary:
+          'Learn how filtered vodka structure pairs with fresh citrus, espresso, and clear ice craft.',
+      },
+      {
+        anchorText: 'Inspect VÉLOR Crystal Bottle and Packaging Design',
+        href: '/products',
+        summary:
+          'Review the faceted crystal vessel, champagne-gold closure, and matte-black presentation case.',
+      },
+    ],
   },
   {
     slug: 'vodka-vs-gin',
@@ -204,7 +229,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Both spirits begin with a neutral agricultural base, yet the difference between vodka and gin lies in botanical infusion, distillation craft, and glass-side versatility.',
     heroImage: {
       src: BLOG_IMAGES.vodkaVsGin,
-      alt: 'Cut crystal vodka tasting glass alongside a crystal coupe filled with juniper berries, dried orange peel, lemon peel, star anise, cardamom, and coriander botanicals on obsidian stone',
+      alt: 'Cut crystal vodka tasting glass alongside a crystal coupe bowl holding blue-black juniper berries, citrus peel curls, star anise, cardamom pods, and coriander seeds on dark stone',
       caption:
         'A visual contrast between vodka’s uncluttered crystal purity and gin’s aromatic spectrum of juniper berries, citrus peels, and warm spices.',
     },
@@ -315,11 +340,31 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       heading: 'Step Inside the VÉLOR Concept Showcase.',
       description:
         'Review VÉLOR’s design philosophy, inspect the Signature Collection packaging study, and experience our dark-luxury brand world.',
-      primaryLabel: 'Visit VÉLOR Philosophy',
-      primaryTarget: '/#our-story',
-      secondaryLabel: 'Inspect Signature Bottle',
-      secondaryTarget: '/#our-vodka',
+      primaryLabel: 'Explore VÉLOR Brand Story',
+      primaryTarget: '/brand-story',
+      secondaryLabel: 'Inspect Signature Bottle Packaging',
+      secondaryTarget: '/products',
     },
+    internalLinks: [
+      {
+        anchorText: 'Learn What Vodka Is Made From and How It Is Distilled',
+        href: '/blog/what-is-vodka',
+        summary:
+          'Trace the neutral agricultural spirit foundation shared by both vodka and classic botanical gin.',
+      },
+      {
+        anchorText: 'Explore Popular Vodka Cocktails and Serving Standards',
+        href: '/blog/vodka-cocktails',
+        summary:
+          'Compare how neutral vodka anchors Martinis, Moscow Mules, and Espresso Martinis.',
+      },
+      {
+        anchorText: 'Learn About VÉLOR Premium Vodka in India',
+        href: '/about-us',
+        summary:
+          'Understand the design principles behind our fictional luxury vodka concept.',
+      },
+    ],
   },
   {
     slug: 'vodka-cocktails',
@@ -336,7 +381,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Because premium vodka offers crisp structure without overpowering delicate mixers, it anchors popular vodka cocktails built on balance, ice discipline, and thoughtful hospitality.',
     heroImage: {
       src: BLOG_IMAGES.vodkaCocktails,
-      alt: 'Tall faceted clear crystal vodka bottle with champagne-gold bar-top cap beside a chilled stemmed coupe with lemon twist and a crystal highball glass over clear ice on a dark luxury bar',
+      alt: 'Tall faceted clear crystal vodka bottle with champagne-gold spirits bar-top cap beside a chilled stemmed coupe cocktail with lemon twist and a cut crystal highball glass over clear ice on a dark bar',
       caption:
         'Proper glassware, dense clear ice, and restrained citrus garnishes define modern vodka cocktail presentation.',
     },
@@ -464,9 +509,29 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         'Return to the main VÉLOR showcase to explore our bottle silhouette, packaging design direction, and editorial colour system.',
       primaryLabel: 'Explore VÉLOR Homepage',
       primaryTarget: '/',
-      secondaryLabel: 'View Packaging Study',
-      secondaryTarget: '/#our-vodka',
+      secondaryLabel: 'View VÉLOR Products Study',
+      secondaryTarget: '/products',
     },
+    internalLinks: [
+      {
+        anchorText: 'Discover What Vodka Is Made From',
+        href: '/blog/what-is-vodka',
+        summary:
+          'Explore how base grains, water purity, and carbon filtration shape cocktail mouthfeel.',
+      },
+      {
+        anchorText: 'Read Difference Between Vodka and Gin',
+        href: '/blog/vodka-vs-gin',
+        summary:
+          'Compare neutral vodka cocktails with juniper-forward gin serves.',
+      },
+      {
+        anchorText: 'Contact VÉLOR with Concept Feedback',
+        href: '/contact',
+        summary:
+          'Share questions or academic feedback on our vodka in India hospitality concept.',
+      },
+    ],
   },
 ];
 
