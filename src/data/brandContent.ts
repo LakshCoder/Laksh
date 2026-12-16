@@ -51,11 +51,11 @@ export const BRAND_IMAGES = {
 } as const;
 
 export const NAV_LINKS: NavItem[] = [
-  { id: 'home', label: 'Home', href: '#home' },
-  { id: 'our-story', label: 'Our Story', href: '#our-story' },
-  { id: 'our-vodka', label: 'Our Vodka', href: '#our-vodka' },
-  { id: 'craftsmanship', label: 'Craftsmanship', href: '#craftsmanship' },
-  { id: 'our-identity', label: 'Our Identity', href: '#our-identity' },
+  { id: 'our-story', label: 'Our Story', href: '/#our-story' },
+  { id: 'our-vodka', label: 'Our Vodka', href: '/#our-vodka' },
+  { id: 'craftsmanship', label: 'Craftsmanship', href: '/#craftsmanship' },
+  { id: 'our-identity', label: 'Our Identity', href: '/#our-identity' },
+  { id: 'blog', label: 'Blog', href: '/blog' },
 ];
 
 export const PHILOSOPHY_PILLARS: PhilosophyPillar[] = [

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -6,9 +6,13 @@ import { PhilosophySection } from './components/PhilosophySection';
 import { ProductSection } from './components/ProductSection';
 import { CraftsmanshipSection } from './components/CraftsmanshipSection';
 import { IdentitySection } from './components/IdentitySection';
+import { BlogSection } from './components/BlogSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
+import { BlogIndexPage } from './components/BlogIndexPage';
+import { BlogArticlePage } from './components/BlogArticlePage';
+import { getArticleBySlug } from './data/blogArticles';
 
 const SECTION_IDS = [
   'home',
@@ -16,16 +20,117 @@ const SECTION_IDS = [
   'our-vodka',
   'craftsmanship',
   'our-identity',
+  'blog',
   'contact',
 ];
 
+const HOME_TITLE = 'VÉLOR | Elegance in Every Detail — Fictional Vodka Concept';
+const HOME_DESCRIPTION =
+  'Editorial brand showcase and visual identity presentation for VÉLOR, a fictional non-commercial premium vodka student branding concept.';
+
+const BLOG_INDEX_TITLE = 'The VÉLOR Journal | Vodka Craft, Culture & Mixology';
+const BLOG_INDEX_DESCRIPTION =
+  'Educational articles from VÉLOR exploring vodka production, spirit comparisons, classic cocktails, and responsible serving for legal-age adults.';
+
+function normalizePathname(rawPath: string): string {
+  const clean = rawPath.replace(/\/+$/, '');
+  return clean === '' ? '/' : clean;
+}
+
+function setMetaContent(selector: string, content: string) {
+  const element = document.querySelector(selector);
+  if (element) {
+    element.setAttribute('content', content);
+  }
+}
+
 export default function App() {
-  const [activeSection, setActiveSection] = useState<string>('home');
-  const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | 'legal' | null>(
-    null,
+  const [pathname, setPathname] = useState<string>(() =>
+    normalizePathname(window.location.pathname),
   );
+  const [pendingHash, setPendingHash] = useState<string | null>(() =>
+    window.location.hash ? window.location.hash.slice(1) : null,
+  );
+  const [activeSection, setActiveSection] = useState<string>('home');
+  const [legalDoc, setLegalDoc] = useState<
+    'privacy' | 'terms' | 'legal' | null
+  >(null);
+
+  const isBlogIndex = pathname === '/blog';
+  const articleMatch = pathname.startsWith('/blog/')
+    ? getArticleBySlug(pathname.replace('/blog/', ''))
+    : undefined;
+  const isBlogRoute = isBlogIndex || pathname.startsWith('/blog/');
 
   useEffect(() => {
+    const handlePopState = () => {
+      setPathname(normalizePathname(window.location.pathname));
+      setPendingHash(
+        window.location.hash ? window.location.hash.slice(1) : null,
+      );
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Update SEO metadata per active page route
+  useEffect(() => {
+    if (articleMatch) {
+      document.title = articleMatch.seoTitle;
+      setMetaContent('meta[name="description"]', articleMatch.metaDescription);
+      setMetaContent('meta[property="og:title"]', articleMatch.seoTitle);
+      setMetaContent(
+        'meta[property="og:description"]',
+        articleMatch.metaDescription,
+      );
+      setMetaContent('meta[name="twitter:title"]', articleMatch.seoTitle);
+      setMetaContent(
+        'meta[name="twitter:description"]',
+        articleMatch.metaDescription,
+      );
+    } else if (isBlogRoute) {
+      document.title = BLOG_INDEX_TITLE;
+      setMetaContent('meta[name="description"]', BLOG_INDEX_DESCRIPTION);
+      setMetaContent('meta[property="og:title"]', BLOG_INDEX_TITLE);
+      setMetaContent('meta[property="og:description"]', BLOG_INDEX_DESCRIPTION);
+      setMetaContent('meta[name="twitter:title"]', BLOG_INDEX_TITLE);
+      setMetaContent(
+        'meta[name="twitter:description"]',
+        BLOG_INDEX_DESCRIPTION,
+      );
+    } else {
+      document.title = HOME_TITLE;
+      setMetaContent('meta[name="description"]', HOME_DESCRIPTION);
+      setMetaContent('meta[property="og:title"]', HOME_TITLE);
+      setMetaContent('meta[property="og:description"]', HOME_DESCRIPTION);
+      setMetaContent('meta[name="twitter:title"]', HOME_TITLE);
+      setMetaContent('meta[name="twitter:description"]', HOME_DESCRIPTION);
+    }
+  }, [articleMatch, isBlogRoute]);
+
+  // Scroll to target section on homepage or top on route change
+  useEffect(() => {
+    if (pendingHash && !isBlogRoute) {
+      const target = document.getElementById(pendingHash);
+      if (target) {
+        window.requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      setPendingHash(null);
+      return;
+    }
+
+    if (isBlogRoute || !pendingHash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [pathname, isBlogRoute, pendingHash]);
+
+  // IntersectionObserver for homepage sections
+  useEffect(() => {
+    if (isBlogRoute) return;
+
     const observers: IntersectionObserver[] = [];
 
     SECTION_IDS.forEach((id) => {
@@ -53,15 +158,40 @@ export default function App() {
     return () => {
       observers.forEach((observer) => observer.disconnect());
     };
-  }, []);
+  }, [isBlogRoute]);
 
-  const handleNavigate = (id: string) => {
-    setActiveSection(id);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  const handleNavigateRoute = useCallback(
+    (target: string) => {
+      const [rawPath, hashPart] = target.split('#');
+      const nextPath = normalizePathname(rawPath || '/');
+
+      if (nextPath !== pathname) {
+        const nextUrl = hashPart ? `${nextPath}#${hashPart}` : nextPath;
+        window.history.pushState({}, '', nextUrl);
+        setPathname(nextPath);
+        setPendingHash(hashPart ?? null);
+        if (!hashPart) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        return;
+      }
+
+      if (hashPart) {
+        window.history.replaceState({}, '', `${nextPath}#${hashPart}`);
+        setActiveSection(hashPart);
+        const element = document.getElementById(hashPart);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else {
+        window.history.replaceState({}, '', nextPath);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [pathname],
+  );
+
+  const activeNavId = isBlogRoute ? 'blog' : activeSection;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -73,18 +203,38 @@ export default function App() {
           Skip to main content
         </a>
 
-        <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+        <Navbar
+          activeNavId={activeNavId}
+          onNavigateRoute={handleNavigateRoute}
+        />
 
         <main id="main-content">
-          <HeroSection onExplore={() => handleNavigate('our-story')} />
-          <PhilosophySection />
-          <ProductSection />
-          <CraftsmanshipSection />
-          <IdentitySection />
-          <ContactSection />
+          {articleMatch ? (
+            <BlogArticlePage
+              article={articleMatch}
+              onNavigateRoute={handleNavigateRoute}
+            />
+          ) : isBlogRoute ? (
+            <BlogIndexPage onNavigateRoute={handleNavigateRoute} />
+          ) : (
+            <>
+              <HeroSection
+                onExplore={() => handleNavigateRoute('/#our-story')}
+              />
+              <PhilosophySection />
+              <ProductSection />
+              <CraftsmanshipSection />
+              <IdentitySection />
+              <BlogSection onNavigateRoute={handleNavigateRoute} />
+              <ContactSection />
+            </>
+          )}
         </main>
 
-        <Footer onNavigate={handleNavigate} onOpenLegal={setLegalDoc} />
+        <Footer
+          onNavigateRoute={handleNavigateRoute}
+          onOpenLegal={setLegalDoc}
+        />
 
         <LegalModal documentId={legalDoc} onClose={() => setLegalDoc(null)} />
       </div>

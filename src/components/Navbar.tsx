@@ -3,11 +3,14 @@ import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/brandContent';
 
 interface NavbarProps {
-  activeSection: string;
-  onNavigate: (id: string) => void;
+  activeNavId: string;
+  onNavigateRoute: (path: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  activeNavId,
+  onNavigateRoute,
+}) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -23,11 +26,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    id: string,
+    href: string,
   ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
     e.preventDefault();
     setMobileOpen(false);
-    onNavigate(id);
+    onNavigateRoute(href);
   };
 
   return (
@@ -35,8 +41,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-6 lg:px-10">
         {/* Zone 1: Single text element brand wordmark */}
         <a
-          href="#home"
-          onClick={(e) => handleLinkClick(e, 'home')}
+          href="/"
+          onClick={(e) => handleLinkClick(e, '/')}
           className="font-serif text-2xl font-medium tracking-[0.22em] text-[#C5A46D] whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-85"
         >
           VÉLOR
@@ -48,12 +54,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
           className="hidden lg:flex items-center gap-6"
         >
           {NAV_LINKS.map((item) => {
-            const isActive = activeSection === item.id;
+            const isActive = activeNavId === item.id;
             return (
               <a
                 key={item.id}
                 href={item.href}
-                onClick={(e) => handleLinkClick(e, item.id)}
+                onClick={(e) => handleLinkClick(e, item.href)}
                 className={`relative py-1 text-xs font-medium uppercase tracking-[0.16em] whitespace-nowrap shrink-0 transition-colors duration-200 ${
                   isActive
                     ? 'text-[#C5A46D]'
@@ -75,8 +81,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
         {/* Zone 3: 1 primary action + mobile/tablet drawer trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#contact"
-            onClick={(e) => handleLinkClick(e, 'contact')}
+            href="/#contact"
+            onClick={(e) => handleLinkClick(e, '/#contact')}
             className="hidden lg:inline-flex items-center justify-center border border-[#C5A46D]/70 px-5 py-2 text-xs font-medium uppercase tracking-[0.16em] text-[#C5A46D] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#C5A46D] hover:text-[#090909]"
           >
             Contact
@@ -84,13 +90,19 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
 
           <button
             type="button"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex h-11 w-11 items-center justify-center border border-[#383838] text-[#E8E4DC] transition-colors duration-200 hover:border-[#C5A46D] hover:text-[#C5A46D] lg:hidden"
           >
-            {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            {mobileOpen ? (
+              <X size={20} aria-hidden="true" />
+            ) : (
+              <Menu size={20} aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -102,13 +114,25 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
           className="border-t border-[#383838] bg-[#090909] px-6 py-6 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            <a
+              href="/"
+              onClick={(e) => handleLinkClick(e, '/')}
+              className={`flex min-h-[44px] items-center justify-between border-b border-[#383838]/40 py-3 text-sm uppercase tracking-[0.16em] transition-colors ${
+                activeNavId === 'home' ? 'text-[#C5A46D]' : 'text-[#E8E4DC]'
+              }`}
+            >
+              <span>Home</span>
+              <span aria-hidden="true" className="text-xs text-[#C5A46D]/70">
+                &rarr;
+              </span>
+            </a>
             {NAV_LINKS.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = activeNavId === item.id;
               return (
                 <a
                   key={item.id}
                   href={item.href}
-                  onClick={(e) => handleLinkClick(e, item.id)}
+                  onClick={(e) => handleLinkClick(e, item.href)}
                   className={`flex min-h-[44px] items-center justify-between border-b border-[#383838]/40 py-3 text-sm uppercase tracking-[0.16em] transition-colors ${
                     isActive ? 'text-[#C5A46D]' : 'text-[#E8E4DC]'
                   }`}
@@ -121,8 +145,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
               );
             })}
             <a
-              href="#contact"
-              onClick={(e) => handleLinkClick(e, 'contact')}
+              href="/#contact"
+              onClick={(e) => handleLinkClick(e, '/#contact')}
               className="mt-4 inline-flex min-h-[44px] items-center justify-center border border-[#C5A46D] bg-[#C5A46D] px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#090909] transition-opacity hover:opacity-90"
             >
               Contact

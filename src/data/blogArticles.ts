@@ -1,0 +1,472 @@
+import { BRAND_IMAGES } from './brandContent';
+
+export interface ArticleImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface ArticleSubsection {
+  heading: string;
+  paragraphs: string[];
+}
+
+export interface ArticleSection {
+  heading: string;
+  paragraphs: string[];
+  subsections?: ArticleSubsection[];
+  inlineImage?: ArticleImage;
+}
+
+export interface BlogArticle {
+  slug: string;
+  urlPath: string;
+  title: string;
+  seoTitle: string;
+  metaDescription: string;
+  category: string;
+  readingTime: string;
+  publishedLabel: string;
+  excerpt: string;
+  heroImage: ArticleImage;
+  introduction: string[];
+  sections: ArticleSection[];
+  responsibleDrinkingNote: {
+    heading: string;
+    paragraphs: string[];
+  };
+  conclusion: {
+    heading: string;
+    paragraphs: string[];
+  };
+  cta: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    primaryLabel: string;
+    primaryTarget: string;
+    secondaryLabel: string;
+    secondaryTarget: string;
+  };
+}
+
+export const BLOG_IMAGES = {
+  vodkaProduction: '/src/assets/images/blog_vodka_production_1797388942992.jpg',
+  vodkaVsGin: '/src/assets/images/blog_vodka_vs_gin_1797388942468.jpg',
+  vodkaCocktails: '/src/assets/images/blog_vodka_cocktails_1797388944336.jpg',
+} as const;
+
+export const BLOG_ARTICLES: BlogArticle[] = [
+  {
+    slug: 'what-is-vodka-ingredients-and-production-process',
+    urlPath: '/blog/what-is-vodka-ingredients-and-production-process',
+    title: 'What Is Vodka? Understanding Its Ingredients and Production Process.',
+    seoTitle: 'What Is Vodka? Ingredients & Production Process | VÉLOR Journal',
+    metaDescription:
+      'Explore what vodka is made from and how fermentation, column distillation, filtration, and dilution create its signature clarity and neutral character.',
+    category: 'Distillation & Craft',
+    readingTime: '7 min read',
+    publishedLabel: 'Editorial Guide',
+    excerpt:
+      'From winter grains and spring water to multi-stage rectification and charcoal polishing, discover how raw agricultural starch becomes one of the clearest spirits in modern mixology.',
+    heroImage: {
+      src: BLOG_IMAGES.vodkaProduction,
+      alt: 'Golden winter wheat stalks and grain kernels resting on dark slate beside a copper distillation still neck and a crystal tasting glass of clear vodka',
+      caption:
+        'Raw agricultural grain, copper distillation surfaces, and crystal-clear spirit illustrate the three foundational pillars of classic vodka production.',
+    },
+    introduction: [
+      'Few spirits command as much quiet restraint on a bar shelf as vodka. At first glance, a crystal-clear glass of vodka appears deceptively simple—defined by transparency, clean aroma, and a crisp finish rather than oak colour or heavy botanical spice. Yet achieving genuine neutrality and balanced texture is one of the most technically demanding disciplines in modern distilling.',
+      'Unlike aged whiskies or botanical gins, vodka offers no barrel vanillin, peat smoke, or juniper aromatics to mask imperfections. Every decision made by a distiller—from selecting raw agricultural carbohydrates to managing fermentation temperatures, rectification plates, filtration media, and mineral water dilution—leaves a subtle imprint on mouthfeel and purity. Understanding what vodka is and how it is produced reveals why subtle craftsmanship separates an unremarkable spirit from an extraordinary pour.',
+    ],
+    sections: [
+      {
+        heading: 'Defining Vodka: Clarity, Neutrality, and Origin',
+        paragraphs: [
+          'Historically associated with Eastern and Northern Europe—most notably Poland, Russia, Sweden, and neighbouring grain-growing regions—the word "vodka" derives from Slavic roots meaning "little water." While early medicinal and table distillates emerged centuries ago, modern commercial standards in the European Union, the United Kingdom, and the United States define vodka primarily by high-proof rectification and neutral character.',
+          'Under contemporary regulations, vodka must be distilled from agricultural raw materials to a very high alcohol strength—typically at least 95% or 96% alcohol by volume (ABV) before dilution—so that volatile congeners and harsh aromatics are largely stripped away. Still, "neutral" does not mean completely flavourless or identical across every bottle. Trace esters, subtle grain sweetness, viscosity, and water minerality all contribute to how a vodka feels across the palate.',
+        ],
+        subsections: [
+          {
+            heading: 'Why Purity Does Not Mean Absence of Character',
+            paragraphs: [
+              'Experienced tasters evaluate fine vodka using texture, temperature stability, and finish rather than bold flavour notes. A well-made spirit should open cleanly without a solvent-like burn on the nose, coat the mid-palate with a gentle velvety or crisp mineral weight, and recede smoothly without lingering bitterness.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Core Ingredients: Agricultural Starch, Yeast, and Water',
+        paragraphs: [
+          'Although vodka can legally be produced from virtually any fermentable plant matter rich in starch or sugar, traditional premium styles rely on a focused palette of raw ingredients. Each base crop imparts subtle textural differences that survive even rigorous distillation.',
+        ],
+        subsections: [
+          {
+            heading: 'Cereal Grains: Wheat, Rye, Corn, and Barley',
+            paragraphs: [
+              'Winter wheat is widely prized for producing a soft, rounded, lightly floral mouthfeel with delicate natural sweetness. Rye—deeply rooted in Polish and Eastern European distilling traditions—tends to yield a slightly fuller, peppery, and dry structural profile. Corn brings gentle roundness and subtle creaminess, while malted barley is frequently used both for its enzymatic activity during mashing and for crisp cereal structure.',
+            ],
+          },
+          {
+            heading: 'Potatoes, Molasses, and Alternative Bases',
+            paragraphs: [
+              'Potato vodka, though requiring significantly more raw crop weight per litre of spirit than grain, is celebrated for its creamy, almost oily viscosity and rich mid-palate presence. Grape, sugar beet, and whey-based vodkas also exist in smaller craft expressions, demonstrating how diverse agricultural inputs can still meet the technical criteria of a clean, rectified spirit.',
+            ],
+          },
+          {
+            heading: 'The Crucial Role of Water',
+            paragraphs: [
+              'Because bottled vodka typically consists of roughly 60% water and 40% ethanol, water quality is just as decisive as the base spirit itself. Distillers use purified, deionised, or carefully filtered spring and glacial water to reduce high-proof neutral alcohol down to bottling strength. Excess calcium or magnesium can cloud the spirit or create chalky bitterness, whereas balanced, ultra-clean water preserves brilliance and smooth drinkability.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'From Field to Wash: Mashing and Fermentation',
+        paragraphs: [
+          'Before distillation can begin, raw starches must be converted into fermentable sugars. Yeast cannot consume complex starches directly, so grains or potatoes undergo milling and mashing in warm water. Either malted barley enzymes or purified amylase enzymes break long starch chains down into simple sugars, creating a sweet liquid mixture known as mash.',
+          'Once cooled, the mash is transferred to fermentation vessels and pitched with carefully selected distiller’s yeast strains. Over several days, yeast metabolises the sugars into ethanol, carbon dioxide, and minor aromatic compounds. Controlling fermentation temperature and sanitation is critical: stressed yeast or unwanted bacterial activity produces higher fusel oils and off-notes that become harder to remove later in the still.',
+        ],
+        inlineImage: {
+          src: BRAND_IMAGES.craftsmanship,
+          alt: 'Close-up architectural study of faceted crystal-glass vodka bottle shoulders, champagne-gold bar-top cap, and matte-black neck collar on dark wet slate',
+          caption:
+            'In luxury spirits presentation, bottle architecture and closure hardware communicate the same quiet precision sought inside the distillation room.',
+        },
+      },
+      {
+        heading: 'Distillation and Rectification: Separating the Heart',
+        paragraphs: [
+          'The fermented liquid—commonly around 7% to 10% ABV—enters the distillation stage. While some producers incorporate copper pot stills for early stripping runs or subtle textural retention, most authentic vodkas rely heavily on tall multi-plate continuous column stills, often called rectification columns.',
+          'Inside a column still, rising alcohol vapour repeatedly condenses and re-vaporises across dozens of perforated plates. Lighter, lower-boiling-point compounds known as "heads" (such as methanol and sharp aldehydes) rise to the very top and are discarded, while heavier "tails" (fusel alcohols) remain near the bottom. Only the cleanest central fraction—the "heart"—is collected at ultra-high proof.',
+        ],
+        subsections: [
+          {
+            heading: 'Copper Contact and Multi-Stage Distillation',
+            paragraphs: [
+              'Many distilleries integrate copper packing or copper plates within their stills because copper naturally binds volatile sulphur compounds that would otherwise create harsh aromas. Meanwhile, claims of extreme distillation counts—such as "distilled ten times"—often reflect marketing shorthand rather than superior quality; a well-engineered continuous column achieves dozens of theoretical distillations in a single balanced pass, whereas over-rectification can strip away desirable silky mouthfeel.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Filtration, Polishing, and Bottling at Proof',
+        paragraphs: [
+          'After distillation, the high-proof spirit is blended with pure water to approach bottling strength and often rests briefly so water and ethanol molecules integrate smoothly. Next comes filtration, the final polishing step before bottling.',
+          'Activated charcoal—traditionally derived from silver birch or coconut shell—is the most widespread filtration medium. Passing the spirit slowly through carbon beds adsorbs microscopic trace impurities and softens sharp edges. Some houses also employ quartz sand, cellulose pads, or chill-filtration to guarantee crystal optical clarity when a bottle is stored in a freezer or poured over sculpted bar ice.',
+        ],
+      },
+      {
+        heading: 'Evaluating and Serving Vodka Thoughtfully',
+        paragraphs: [
+          'When tasting vodka neat, slight chilling to cellar or cool refrigerator temperature (around 6°C to 10°C) highlights subtle grain nuances without numbing the palate—whereas freezing temperatures primarily accentuate viscosity. Serving vodka in a clean tulip glass or a heavy crystal rocks glass allows both aroma and texture to be appreciated without distraction.',
+          'Equally important is context: vodka is an adult beverage intended strictly for individuals who have reached the legal drinking age in their jurisdiction. Appreciation begins with quality over quantity, deliberate pacing, and respect for hospitality standards.',
+        ],
+      },
+    ],
+    responsibleDrinkingNote: {
+      heading: 'Responsible Enjoyment & Age Notice',
+      paragraphs: [
+        'This educational article is intended strictly for adults of legal drinking age (such as 18+, 21+, or 25+ depending on regional and state laws). If you choose to consume alcoholic beverages, enjoy them in moderation, stay hydrated with water, never drink and drive, and always verify local legal regulations.',
+      ],
+    },
+    conclusion: {
+      heading: 'Conclusion: The Discipline Behind Simplicity',
+      paragraphs: [
+        'Vodka’s transparent appearance conceals remarkable technical precision. From carbohydrate selection and controlled fermentation to column rectification, copper contact, water dilution, and carbon polishing, every stage contributes to a spirit prized for clarity, versatility, and poised structure.',
+        'At VÉLOR, that same philosophy—elegance expressed through restraint and architectural balance—guides our visual identity and packaging concept.',
+      ],
+    },
+    cta: {
+      eyebrow: 'Continue Exploring VÉLOR',
+      heading: 'Discover the Visual Craft Behind VÉLOR.',
+      description:
+        'Explore our fictional dark-luxury vodka concept, inspect the faceted crystal bottle study, and review the complete visual identity system.',
+      primaryLabel: 'Explore the VÉLOR Brand',
+      primaryTarget: '/#our-vodka',
+      secondaryLabel: 'View Brand Identity',
+      secondaryTarget: '/#our-identity',
+    },
+  },
+  {
+    slug: 'vodka-vs-gin-key-differences',
+    urlPath: '/blog/vodka-vs-gin-key-differences',
+    title: 'Vodka vs Gin: Understanding the Key Differences.',
+    seoTitle: 'Vodka vs Gin: Key Differences Explained | VÉLOR Journal',
+    metaDescription:
+      'Compare vodka and gin across production methods, botanical aromatics, flavour profiles, classic cocktail pairings, and tasting approach.',
+    category: 'Spirits Comparison',
+    readingTime: '7 min read',
+    publishedLabel: 'Editorial Guide',
+    excerpt:
+      'Both spirits start from a remarkably similar neutral agricultural base, yet one pursues pristine clarity while the other celebrates juniper and botanical complexity.',
+    heroImage: {
+      src: BLOG_IMAGES.vodkaVsGin,
+      alt: 'Cut crystal vodka tasting glass alongside a crystal coupe filled with juniper berries, dried orange peel, lemon peel, star anise, cardamom, and coriander botanicals on obsidian stone',
+      caption:
+        'A visual contrast between vodka’s uncluttered crystal purity and gin’s aromatic spectrum of juniper berries, citrus peels, and warm spices.',
+    },
+    introduction: [
+      'Side by side in clear crystal glassware, vodka and gin appear indistinguishable. Both are unaged, colourless spirits (with rare barrel-rested exceptions in modern craft gin), and both occupy the core backbone of international cocktail menus. Surprisingly to many newcomers, most premium gins actually begin their life as neutral grain spirit—essentially high-proof vodka.',
+      'Yet the moment a bottle is uncorked or poured over ice, the two categories diverge dramatically. Understanding the distinctions between vodka and gin—how they are crafted, why their aromas differ, and how each interacts with mixers and glassware—equips both hosts and cocktail enthusiasts to make far more intentional pours.',
+    ],
+    sections: [
+      {
+        heading: 'Shared Origins: Neutral Agricultural Spirit as a Foundation',
+        paragraphs: [
+          'Before botanicals enter the equation, vodka and gin follow nearly identical early stages. Both rely on fermented agricultural carbohydrates—most often wheat, barley, rye, or corn—which are continuously distilled to roughly 95% to 96% ABV. This high-proof neutral base ensures a clean canvas free of rough fermentation byproducts.',
+          'From that shared midpoint, their paths separate completely. Vodka continues toward filtration, pure water dilution, and bottling so that the subtle texture of the base spirit and water shines through. Gin, by contrast, treats the neutral spirit as an aromatic solvent—re-distilling or steeping it with botanicals to build a layered herbal, citrus, and pine-driven profile.',
+        ],
+      },
+      {
+        heading: 'Defining Difference One: Botanicals and the Law of Juniper',
+        paragraphs: [
+          'The single legal and sensory boundary separating gin from vodka is juniper. Under international spirit regulations in the European Union, the United Kingdom, and the United States, gin must derive its predominant flavour from juniper berries (Juniperus communis). Without unmistakable piney, resinous juniper presence, a botanical distillate cannot legally be labelled as gin.',
+        ],
+        subsections: [
+          {
+            heading: 'Traditional Botanical Building Blocks',
+            paragraphs: [
+              'Beyond juniper, distillers compose bespoke botanical recipes—often featuring coriander seed for warm citrus spice, angelica root as an earthy fixative, dried lemon and bitter orange peel for brightness, orris root, cardamom, cassia bark, and floral petals. London Dry gin requires all flavouring to be imparted naturally during re-distillation in a pot still, with no artificial essences or colourings added afterwards.',
+            ],
+          },
+          {
+            heading: 'Vodka’s Commitment to Unadulterated Purity',
+            paragraphs: [
+              'Traditional unflavoured vodka contains zero added botanicals. Instead of layering external aromatics, vodka distillers refine fermentation purity, rectification precision, water minerality, and charcoal filtration. Even when served cold, a distinguished vodka relies on clean mouthfeel and subtle grain elegance rather than herbal intensity.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Defining Difference Two: Production Techniques Compared',
+        paragraphs: [
+          'Because their flavour goals are opposites, vodka and gin emphasize different stages of equipment and technique inside a distillery.',
+        ],
+        subsections: [
+          {
+            heading: 'Column Rectification vs. Pot Still Re-Distillation',
+            paragraphs: [
+              'Vodka quality hinges largely on tall column stills capable of separating alcohol fractions with extreme precision, followed by slow carbon filtration and careful dilution. Gin makers typically purchase or produce high-purity neutral spirit first, then transfer it into a copper pot still alongside botanicals. During gentle boiling—or via vapour infusion baskets suspended in the still neck—essential oils from juniper, citrus, and spices rise with the alcohol vapour and condense into aromatic gin.',
+            ],
+          },
+          {
+            heading: 'Filtration Philosophy',
+            paragraphs: [
+              'Vodka producers rely on activated charcoal and fine polishing filters to remove unwanted trace congeners while retaining smoothness. Gin producers, however, avoid aggressive activated-carbon filtration after botanical distillation because charcoal would strip away the very essential oils they worked so carefully to capture.',
+            ],
+          },
+        ],
+        inlineImage: {
+          src: BRAND_IMAGES.lounge,
+          alt: 'Tall faceted clear crystal-glass VÉLOR vodka bottle with gold cap standing on a dark stone bar counter in front of backlit hospitality glassware',
+          caption:
+            'In contemporary lounge service, clean-lined crystal bottle silhouettes anchor back-bar architecture alongside stemmed cocktail glassware.',
+        },
+      },
+      {
+        heading: 'Flavour Profile, Aroma, and Texture on the Palate',
+        paragraphs: [
+          'Tasting vodka and gin side by side at cellar temperature highlights how sharply their sensory priorities diverge.',
+          'Vodka offers an understated nose—light grain sweetness, clean mineral air, and minimal burn—followed by a supple, crisp, or velvety palate depending on whether wheat, rye, or potato forms the base. It refreshes the palate without dominating whatever citrus, bitters, or vermouth accompanies it.',
+          'Gin announces itself immediately on the nose with brisk evergreen juniper, bright lemon oil, peppery coriander, and dry herbal warmth. On the palate, it feels structured, dry, and aromatic, leaving a lingering botanical resonance that stands up boldly to tonic water, dry vermouth, or herbal liqueurs.',
+        ],
+      },
+      {
+        heading: 'Mixology Roles: Choosing the Right Spirit for the Glass',
+        paragraphs: [
+          'Neither vodka nor gin is inherently superior; each excels in distinct cocktail architectures. Bartenders frequently describe vodka as a crystalline amplifier that showcases fresh seasonal juices, espresso, ginger beer, or subtle vermouth without competing for attention.',
+          'Gin functions as an active flavour partner. In classics like the Negroni, French 75, or Tom Collins, juniper and citrus botanicals bridge bitter aperitifs, sparkling wine, or sour citrus into a cohesive whole. Even the iconic Martini splits into two proud traditions: the gin Martini celebrates botanical tension against dry vermouth, while the vodka Martini delivers icy texture, clarity, and sharp citrus oil expression.',
+        ],
+        subsections: [
+          {
+            heading: 'Quick Reference: Vodka vs. Gin at a Glance',
+            paragraphs: [
+              'Base Material: Both typically begin with neutral agricultural grain spirit. Primary Character: Vodka prioritizes clean texture and neutrality; gin requires juniper-led botanical aroma. Filtration: Vodka is polished with carbon; gin preserves delicate botanical oils. Ideal Glassware: Vodka shines in chilled coupes, rocks glasses over clear ice, and crisp highballs; gin excels in stemmed coupes and Copa balloon glasses with aromatic garnishes.',
+            ],
+          },
+          {
+            heading: 'Serving Temperature and Neat Tasting Considerations',
+            paragraphs: [
+              'Temperature alters how both spirits express themselves. Chilling vodka lightly draws attention to its rounded viscosity and suppresses excessive ethanol heat, making it ideal for crisp, ultra-dry serves or small-glass neat pairings alongside savoury hors d’oeuvres. Extreme sub-zero freezing, however, flattens subtle wheat or rye character.',
+              'Gin behaves quite differently when served too cold. Over-chilling gin neat can mute volatile citrus and floral terpenes, hiding the very botanical balance the distiller composed. Serving gin either at cool cellar temperature for neat evaluation or briskly stirred with quality tonic water and expressed citrus peel allows its layered juniper, coriander, and root complexity to bloom cleanly.',
+            ],
+          },
+        ],
+      },
+    ],
+    responsibleDrinkingNote: {
+      heading: 'Responsible Enjoyment & Legal Age Reminder',
+      paragraphs: [
+        'Comparative spirit education is meant strictly for legal-age adult readers. Both vodka and gin are high-proof distilled spirits—commonly bottled around 37.5% to 45% ABV—so mindful portion measurement using a jigger, alternating with water, and adhering strictly to local minimum drinking age laws (18+, 21+, or 25+ by jurisdiction) are essential hospitality habits.',
+      ],
+    },
+    conclusion: {
+      heading: 'Conclusion: Two Expressions of Craftsmanship',
+      paragraphs: [
+        'Though vodka and gin share an agricultural origin in neutral spirit, they represent two contrasting philosophies of distillation: one devoted to architectural purity and clean tactile poise, the other to botanical choreography and expressive aroma.',
+        'For design and hospitality concepts like VÉLOR, vodka’s commitment to uncluttered clarity mirrors an aesthetic where every line, reflection, and proportion speaks softly yet unmistakably.',
+      ],
+    },
+    cta: {
+      eyebrow: 'Explore VÉLOR Aesthetics',
+      heading: 'Step Inside the VÉLOR Concept Showcase.',
+      description:
+        'Review VÉLOR’s design philosophy, inspect the Signature Collection packaging study, and experience our dark-luxury brand world.',
+      primaryLabel: 'Visit VÉLOR Philosophy',
+      primaryTarget: '/#our-story',
+      secondaryLabel: 'Inspect Signature Bottle',
+      secondaryTarget: '/#our-vodka',
+    },
+  },
+  {
+    slug: 'world-of-vodka-cocktails-classic-drinks-responsible-serving',
+    urlPath: '/blog/world-of-vodka-cocktails-classic-drinks-responsible-serving',
+    title: 'The World of Vodka Cocktails: Classic Drinks and Responsible Serving.',
+    seoTitle: 'Classic Vodka Cocktails & Responsible Serving | VÉLOR Journal',
+    metaDescription:
+      'Discover timeless vodka cocktails—from the Vodka Martini and Moscow Mule to the Espresso Martini—alongside ice craft, glassware, and responsible serving standards.',
+    category: 'Mixology & Hospitality',
+    readingTime: '8 min read',
+    publishedLabel: 'Editorial Guide',
+    excerpt:
+      'Because fine vodka offers crisp structure without overpowering delicate ingredients, it remains the cornerstone of timeless cocktails built on balance, ice discipline, and thoughtful hospitality.',
+    heroImage: {
+      src: BLOG_IMAGES.vodkaCocktails,
+      alt: 'Tall faceted clear crystal vodka bottle with champagne-gold bar-top cap beside a chilled stemmed coupe with lemon twist and a crystal highball glass over clear ice on a dark luxury bar',
+      caption:
+        'Proper glassware, dense clear ice, and restrained citrus garnishes define modern vodka cocktail presentation.',
+    },
+    introduction: [
+      'A great cocktail is an exercise in proportion. When spirits, dilution, temperature, acidity, and sweetness align, the result feels effortless. Vodka’s enduring appeal in classic and contemporary mixology comes from its ability to lend crisp alcoholic structure and silky body while letting fresh citrus, delicate liqueurs, roasted coffee, or mineral mixers take centre stage.',
+      'Yet the simplicity of many famous vodka drinks means there is nowhere to hide sloppy technique. Warm glassware, cloudy freezer ice, stale juice, or imprecise pouring immediately dulls the serve. Exploring the classics alongside thoughtful bar discipline and responsible serving practices elevates home and lounge hospitality alike.',
+    ],
+    sections: [
+      {
+        heading: 'Why Vodka Works Across So Many Cocktail Styles',
+        paragraphs: [
+          'In mixology, vodka acts like clean architectural lighting: it sharpens edges, lifts aromatics, and carries subtle flavours cleanly across the palate. Unlike aged spirits whose oak tannins and caramel notes clash with delicate botanicals or bright acids, neutral spirit integrates seamlessly across stirred aperitifs, shaken sours, and sparkling long drinks.',
+          'Because vodka contributes subtle viscosity and clean warmth rather than heavy flavour, small refinements—such as chilling mixing vessels beforehand or expressing fresh lemon oils directly over the surface of a glass—produce dramatic improvements in aroma and texture.',
+        ],
+      },
+      {
+        heading: 'Five Timeless Vodka Cocktails Worth Mastering',
+        paragraphs: [
+          'Each of the following classics illustrates a different pillar of bar technique: stirring for crystal clarity, shaking for bright aeration, and building over ice for refreshing length.',
+        ],
+        subsections: [
+          {
+            heading: '1. The Vodka Martini (Stirred & Chilled)',
+            paragraphs: [
+              'Minimalist and uncompromising, the Vodka Martini combines quality vodka with dry vermouth in a mixing glass packed with dense ice. Stirring gently for 25 to 30 seconds chills the drink below freezing without aerating or clouding the liquid. Strained into a pre-chilled coupe and finished with a freshly expressed lemon peel twist, it rewards clean technique and measured proportion (often 5:1 vodka to dry vermouth).',
+            ],
+          },
+          {
+            heading: '2. The Moscow Mule (Bright & Effervescent)',
+            paragraphs: [
+              'Created in the early 1940s, the Moscow Mule pairs vodka with freshly squeezed lime juice and crisp, spicy ginger beer over abundant ice. While traditionally served in a chilled copper mug, it shines equally well in a heavy crystal highball glass where the effervescence remains visible. Fresh lime juice—never bottled concentrate—keeps the ginger spice vibrant and balanced.',
+            ],
+          },
+          {
+            heading: '3. The Cosmopolitan (Crisp Citrus Balance)',
+            paragraphs: [
+              'Popularised in late-twentieth-century cocktail culture, the Cosmopolitan succeeds when treated with restraint rather than excess sugar. Combining vodka, dry orange curaçao or triple sec, fresh lime juice, and unsweetened or lightly tart cranberry juice—shaken briskly and double-strained into a chilled coupe with a flamed or expressed orange peel—produces a dry, ruby-tinted classic.',
+            ],
+          },
+          {
+            heading: '4. The Espresso Martini (Textured & Aromatic)',
+            paragraphs: [
+              'Devised in London during the 1980s, the Espresso Martini blends vodka, coffee liqueur, a touch of simple syrup if needed, and a freshly pulled shot of espresso. Shaking vigorously with solid ice cubes creates a fine, velvety crema foam while the crisp spirit balances roasted cocoa bitterness. Allowing the espresso to cool slightly before shaking preserves foam stability without over-diluting the drink.',
+            ],
+          },
+          {
+            heading: '5. Vodka Soda with Expressed Citrus (Effortless Restraint)',
+            paragraphs: [
+              'Often underestimated, a Vodka Soda proves how much details matter. Using a tall crystal highball filled with large, clear ice cubes, high-carbonation chilled soda water, and a ribbon of grapefruit or lemon peel delivers a crisp, low-sugar aperitif where spirit cleanliness and water effervescence take center stage.',
+            ],
+          },
+        ],
+        inlineImage: {
+          src: BRAND_IMAGES.collection,
+          alt: 'Tall faceted clear crystal-glass VÉLOR vodka bottle with gold cap beside its matte-black rigid presentation box and an empty crystal rocks glass holding a clear ice sphere',
+          caption:
+            'Single-sphere crystal ice and heavy glassware slow dilution during neat pours or stirred serves, preserving temperature and poise.',
+        },
+      },
+      {
+        heading: 'Elevating the Serve: Ice, Glassware, and Dilution Control',
+        paragraphs: [
+          'Professional bartenders frequently describe ice as the most important ingredient in a cocktail. Ice does two jobs simultaneously: it drops the drink’s temperature and introduces controlled water dilution that opens aromas and softens alcohol warmth.',
+          'Large, dense, crystal-clear cubes melt more slowly than small chipped freezer ice, preventing highballs and rocks pours from turning watery halfway through conversation. Pre-chilling coupes and martini glasses in a refrigerator for fifteen minutes prior to serving keeps stirred cocktails crisp from the first sip to the last without relying on extra ice in the glass.',
+        ],
+        subsections: [
+          {
+            heading: 'Precision Measuring and Garnish Discipline',
+            paragraphs: [
+              'Using a graduated jigger ensures every cocktail remains consistent, balanced, and transparent in alcohol content—free-pouring routinely leads to over-strong, unbalanced drinks. Garnishes should remain purposeful and fresh: citrus oils expressed over the surface of the glass deliver immediate aroma, while tired or oversized garnishes clutter the rim.',
+            ],
+          },
+          {
+            heading: 'Lower-ABV Aperitif Styling for Longer Evenings',
+            paragraphs: [
+              'Modern lounge culture increasingly embraces lighter, session-friendly cocktails built with elongated mineral mixers, dry vermouth, or fresh citrus infusions. Extending a measured 30 ml spirit pour with chilled soda, dry tonic, or sparkling botanical tea allows guests to savour ritual and atmosphere at a comfortable, unhurried pace.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Responsible Serving Practices for Hosts and Guests',
+        paragraphs: [
+          'True luxury hospitality is inseparable from care, awareness, and safety. Whether hosting an intimate dinner or curating a formal tasting menu, thoughtful serving practices protect guests’ wellbeing and ensure an enjoyable atmosphere.',
+        ],
+        subsections: [
+          {
+            heading: 'Standard Drink Awareness and Pacing',
+            paragraphs: [
+              'Always measure pours accurately—typically 30 ml to 45 ml of 40% ABV spirit per cocktail depending on local standard-drink guidelines—and offer generous pauses between rounds. Pairing cocktails with savoury food slows alcohol absorption and keeps flavours engaging across an evening.',
+            ],
+          },
+          {
+            heading: 'Hydration and Zero-Proof Alternatives',
+            paragraphs: [
+              'Serve chilled still and sparkling water effortlessly alongside cocktails without making guests ask. Equally important is offering sophisticated non-alcoholic alternatives—such as citrus-botanical spritzes, chilled espresso tonics, or spiced ginger coolers—with the same crystal glassware and care given to spirited pours.',
+            ],
+          },
+          {
+            heading: 'Safe Travel and Strict Legal Age Compliance',
+            paragraphs: [
+              'Alcoholic beverages must never be served to anyone under the applicable legal drinking age (which varies by country and state, commonly 18, 21, or 25). Hosts should always encourage designated drivers, rideshare options, or safe public transit so no guest drives under the influence.',
+            ],
+          },
+        ],
+      },
+    ],
+    responsibleDrinkingNote: {
+      heading: 'Responsible Drinking & Legal Age Standard',
+      paragraphs: [
+        'All cocktail recipes and serving guidelines in this article are provided purely for educational hospitality reference by adults of legal drinking age. Never consume alcohol if you are underage, pregnant, operating machinery, or planning to drive. Enjoy spirits responsibly and prioritize hydration and safe transit.',
+      ],
+    },
+    conclusion: {
+      heading: 'Conclusion: Hospitality Measured in Care',
+      paragraphs: [
+        'The world of vodka cocktails thrives on clarity of balance: fresh citrus, calibrated dilution, purposeful ice, and genuine respect for the guest. When approached thoughtfully, even the simplest three-ingredient serve reflects refined craft.',
+        'That commitment to precision, calm poise, and timeless dark-luxury detail lies at the core of the VÉLOR conceptual brand.',
+      ],
+    },
+    cta: {
+      eyebrow: 'Explore VÉLOR',
+      heading: 'Experience the Full VÉLOR Brand Presentation.',
+      description:
+        'Return to the main VÉLOR showcase to explore our bottle silhouette, packaging design direction, and editorial colour system.',
+      primaryLabel: 'Explore VÉLOR Homepage',
+      primaryTarget: '/',
+      secondaryLabel: 'View Packaging Study',
+      secondaryTarget: '/#our-vodka',
+    },
+  },
+];
+
+export function getArticleBySlug(slug: string): BlogArticle | undefined {
+  return BLOG_ARTICLES.find((article) => article.slug === slug);
+}
