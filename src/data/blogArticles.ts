@@ -58,13 +58,13 @@ export const BLOG_IMAGES = {
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
-    slug: 'what-is-vodka-ingredients-and-production-process',
-    urlPath: '/blog/what-is-vodka-ingredients-and-production-process',
+    slug: 'what-is-vodka',
+    urlPath: '/blog/what-is-vodka',
     title: 'What Is Vodka Made From? Ingredients and Production Process.',
     seoTitle:
       'What Is Vodka Made From? Ingredients & Production | VÉLOR Premium Vodka',
     metaDescription:
-      'Learn what vodka is made from, from winter grains and spring water to fermentation, column distillation, and filtration for premium vodka.',
+      'Discover what is vodka made from, exploring winter grains, pure water, fermentation, column distillation, and charcoal filtration behind premium vodka craft.',
     category: 'Distillation & Craft',
     readingTime: '7 min read',
     publishedLabel: 'Editorial Guide',
@@ -190,13 +190,13 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     },
   },
   {
-    slug: 'vodka-vs-gin-key-differences',
-    urlPath: '/blog/vodka-vs-gin-key-differences',
+    slug: 'vodka-vs-gin',
+    urlPath: '/blog/vodka-vs-gin',
     title: 'Difference Between Vodka and Gin: Key Facts Explained.',
     seoTitle:
       'Difference Between Vodka and Gin Explained | VÉLOR Premium Vodka',
     metaDescription:
-      'Understand the key difference between vodka and gin across botanicals, production, taste profiles, and premium vodka vs gin hospitality trends in India.',
+      'Learn the key difference between vodka and gin, comparing neutral distillation, juniper botanicals, flavour profiles, glassware, and cocktails in India.',
     category: 'Spirits Comparison',
     readingTime: '7 min read',
     publishedLabel: 'Editorial Guide',
@@ -322,13 +322,13 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     },
   },
   {
-    slug: 'world-of-vodka-cocktails-classic-drinks-responsible-serving',
-    urlPath: '/blog/world-of-vodka-cocktails-classic-drinks-responsible-serving',
+    slug: 'vodka-cocktails',
+    urlPath: '/blog/vodka-cocktails',
     title: 'Popular Vodka Cocktails: Classic Drinks and Responsible Serving.',
     seoTitle:
       'Popular Vodka Cocktails & Responsible Serving | VÉLOR Premium Vodka',
     metaDescription:
-      'Discover popular vodka cocktails—from the Vodka Martini and Moscow Mule to the Espresso Martini—alongside ice craft, glassware, and responsible serving standards.',
+      'Explore popular vodka cocktails from the Vodka Martini and Moscow Mule to the Espresso Martini, plus clear ice craft, glassware, and responsible serving.',
     category: 'Mixology & Hospitality',
     readingTime: '8 min read',
     publishedLabel: 'Editorial Guide',

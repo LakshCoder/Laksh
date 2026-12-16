@@ -59,8 +59,8 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href="/about"
-                  onClick={(e) => handleLink(e, '/about')}
+                  href="/about-us"
+                  onClick={(e) => handleLink(e, '/about-us')}
                   className="text-[#E8E4DC]/80 transition-colors hover:text-[#C5A46D]"
                 >
                   About Us

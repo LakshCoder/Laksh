@@ -24,42 +24,52 @@ const SECTION_IDS = [
   'contact',
 ];
 
+const LEGACY_REDIRECTS: Record<string, string> = {
+  '/about': '/about-us',
+  '/blog/what-is-vodka-ingredients-and-production-process':
+    '/blog/what-is-vodka',
+  '/blog/vodka-vs-gin-key-differences': '/blog/vodka-vs-gin',
+  '/blog/world-of-vodka-cocktails-classic-drinks-responsible-serving':
+    '/blog/vodka-cocktails',
+};
+
 const PAGE_SEO = {
   home: {
     title: 'VÉLOR | Premium Vodka Brand Concept & Vodka in India',
     description:
-      'Explore VÉLOR, a fictional premium vodka brand concept and vodka in India visual identity showcase featuring faceted crystal bottle design, brand story, and spirits guides.',
+      'Explore VÉLOR, a luxury premium vodka concept for vodka in India featuring faceted crystal bottle design, visual identity, and educational spirits guides.',
   },
-  about: {
+  aboutUs: {
     title: 'About Us | VÉLOR Premium Vodka Brand Concept in India',
     description:
-      'Learn about VÉLOR, a fictional premium vodka brand concept designed around dark-luxury minimalism, editorial stillness, and modern hospitality for vodka in India.',
+      'Discover VÉLOR, an academic premium vodka concept created for vodka in India, celebrating dark-luxury minimalism, editorial stillness, and refined design.',
   },
   brandStory: {
     title: 'Brand Story | VÉLOR Luxury Vodka & Design Vision',
     description:
-      'Discover the VÉLOR premium vodka brand story—an academic study in architectural crystal glass, material contrast, and visual restraint.',
+      'Read the VÉLOR premium vodka brand story—an editorial study pairing architectural crystal glass, brushed champagne gold, and modern hospitality poise.',
   },
   products: {
     title: 'Products | VÉLOR Premium Vodka Bottle & Packaging Study',
     description:
-      'Inspect the VÉLOR Signature Collection premium vodka packaging study, including the faceted crystal vessel, champagne-gold closure, front label, and presentation box.',
+      'Inspect VÉLOR Signature Collection premium vodka packaging crafted for vodka in India—featuring a crystal bottle, gold cap, matte label, and presentation box.',
   },
   contact: {
     title: 'Contact VÉLOR | Premium Vodka in India Concept Enquiries',
     description:
-      'Get in touch regarding the VÉLOR premium vodka in India brand concept, packaging presentation, and editorial design feedback.',
+      'Contact the VÉLOR team for feedback on our premium vodka in India design study, crystal bottle packaging concept, and educational spirits brand showcase.',
   },
   blogIndex: {
     title: 'VÉLOR Premium Vodka Blog | Vodka in India, Craft & Cocktails',
     description:
-      'Read the VÉLOR Premium Vodka Blog covering what vodka is made from, the difference between vodka and gin, popular vodka cocktails, and vodka culture in India.',
+      'Browse the VÉLOR premium vodka blog for guides on what vodka is made from, vodka vs gin differences, popular vodka cocktails, and vodka culture in India.',
   },
 } as const;
 
 function normalizePathname(rawPath: string): string {
   const clean = rawPath.replace(/\/+$/, '');
-  return clean === '' ? '/' : clean;
+  const normalized = clean === '' ? '/' : clean.toLowerCase();
+  return LEGACY_REDIRECTS[normalized] ?? normalized;
 }
 
 function setMetaContent(selector: string, content: string) {
@@ -69,10 +79,31 @@ function setMetaContent(selector: string, content: string) {
   }
 }
 
+function setCanonicalUrl(pathname: string) {
+  const canonicalHref = `${window.location.origin}${pathname === '/' ? '/' : pathname}`;
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonical);
+  }
+  canonical.setAttribute('href', canonicalHref);
+  setMetaContent('meta[property="og:url"]', canonicalHref);
+}
+
 export default function App() {
-  const [pathname, setPathname] = useState<string>(() =>
-    normalizePathname(window.location.pathname),
-  );
+  const [pathname, setPathname] = useState<string>(() => {
+    const raw = window.location.pathname;
+    const resolved = normalizePathname(raw);
+    if (resolved !== raw && (raw === '' ? '/' : raw) !== resolved) {
+      window.history.replaceState(
+        {},
+        '',
+        `${resolved}${window.location.hash || ''}`,
+      );
+    }
+    return resolved;
+  });
   const [pendingHash, setPendingHash] = useState<string | null>(() =>
     window.location.hash ? window.location.hash.slice(1) : null,
   );
@@ -81,7 +112,7 @@ export default function App() {
     'privacy' | 'terms' | 'legal' | null
   >(null);
 
-  const isAboutPage = pathname === '/about';
+  const isAboutPage = pathname === '/about-us';
   const isBrandStoryPage = pathname === '/brand-story';
   const isProductsPage = pathname === '/products';
   const isContactPage = pathname === '/contact';
@@ -99,7 +130,15 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setPathname(normalizePathname(window.location.pathname));
+      const resolved = normalizePathname(window.location.pathname);
+      if (resolved !== window.location.pathname) {
+        window.history.replaceState(
+          {},
+          '',
+          `${resolved}${window.location.hash || ''}`,
+        );
+      }
+      setPathname(resolved);
       setPendingHash(
         window.location.hash ? window.location.hash.slice(1) : null,
       );
@@ -109,25 +148,32 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Update SEO metadata per active page route
+  // Update SEO metadata and canonical URL per active page route
   useEffect(() => {
     let meta: { title: string; description: string } = PAGE_SEO.home;
+    let canonicalPath = '/';
 
     if (articleMatch) {
       meta = {
         title: articleMatch.seoTitle,
         description: articleMatch.metaDescription,
       };
+      canonicalPath = articleMatch.urlPath;
     } else if (isBlogRoute) {
       meta = PAGE_SEO.blogIndex;
+      canonicalPath = '/blog';
     } else if (isAboutPage) {
-      meta = PAGE_SEO.about;
+      meta = PAGE_SEO.aboutUs;
+      canonicalPath = '/about-us';
     } else if (isBrandStoryPage) {
       meta = PAGE_SEO.brandStory;
+      canonicalPath = '/brand-story';
     } else if (isProductsPage) {
       meta = PAGE_SEO.products;
+      canonicalPath = '/products';
     } else if (isContactPage) {
       meta = PAGE_SEO.contact;
+      canonicalPath = '/contact';
     }
 
     document.title = meta.title;
@@ -136,6 +182,7 @@ export default function App() {
     setMetaContent('meta[property="og:description"]', meta.description);
     setMetaContent('meta[name="twitter:title"]', meta.title);
     setMetaContent('meta[name="twitter:description"]', meta.description);
+    setCanonicalUrl(canonicalPath);
   }, [
     articleMatch,
     isBlogRoute,
